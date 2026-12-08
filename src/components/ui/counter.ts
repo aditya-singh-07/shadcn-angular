@@ -4,6 +4,7 @@ import {
   computed,
   effect,
   input,
+  output,
   signal,
 } from '@angular/core';
 import { cn } from '@/lib/utils';
@@ -33,6 +34,7 @@ export class CounterComponent implements OnDestroy {
   readonly prefix = input<string>('');
   readonly suffix = input<string>('');
   readonly class = input<string>('');
+  readonly onComplete = output<number>();
 
   private readonly current = signal<number>(0);
   private rafId: number | null = null;
@@ -100,6 +102,7 @@ export class CounterComponent implements OnDestroy {
         } else {
           this.current.set(endVal);
           this.rafId = null;
+          this.onComplete.emit(endVal);
         }
       };
       this.rafId = requestAnimationFrame(step);
