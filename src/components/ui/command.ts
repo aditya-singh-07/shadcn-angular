@@ -114,3 +114,81 @@ export class CommandComponent {
     }
   }
 }
+
+/* ---- Composable command family (mirrors source) ---- */
+
+import { Directive } from '@angular/core';
+
+@Directive({
+  selector: 'ui-command-input, [uiCommandInput], input[uiCommandInput]',
+  standalone: true,
+  host: {
+    'data-slot': 'command-input',
+    '[class]': 'computedClass()',
+  },
+})
+export class CommandInputDirective {
+  readonly class = input<string>('');
+  protected readonly computedClass = computed(() =>
+    cn('w-full bg-transparent text-sm outline-none disabled:cursor-not-allowed disabled:opacity-50 placeholder:text-muted-foreground', this.class()),
+  );
+}
+
+@Directive({
+  selector: 'ui-command-list, [uiCommandList]',
+  standalone: true,
+  host: {
+    'data-slot': 'command-list',
+    '[class]': 'computedClass()',
+  },
+})
+export class CommandListDirective {
+  readonly class = input<string>('');
+  protected readonly computedClass = computed(() =>
+    cn('max-h-72 scroll-py-1 overflow-x-hidden overflow-y-auto outline-none', this.class()),
+  );
+}
+
+@Directive({ selector: 'ui-command-empty, [uiCommandEmpty]', standalone: true, host: { 'data-slot': 'command-empty', class: 'block py-6 text-center text-sm text-muted-foreground' } })
+export class CommandEmptyDirective {}
+
+@Directive({ selector: 'ui-command-group, [uiCommandGroup]', standalone: true, host: { 'data-slot': 'command-group', class: 'block overflow-hidden p-1 text-foreground' } })
+export class CommandGroupDirective {}
+
+@Directive({ selector: 'ui-command-group-label, [uiCommandGroupLabel]', standalone: true, host: { 'data-slot': 'command-group-label', class: 'block px-2 py-1.5 text-xs font-medium text-muted-foreground' } })
+export class CommandGroupLabelDirective {}
+
+@Directive({ selector: 'ui-command-separator, [uiCommandSeparator]', standalone: true, host: { 'data-slot': 'command-separator', role: 'separator', class: 'block -mx-1 my-1 h-px bg-border' } })
+export class CommandSeparatorDirective {}
+
+@Directive({
+  selector: 'ui-command-item, button[uiCommandItem], [uiCommandItem]',
+  standalone: true,
+  host: {
+    'data-slot': 'command-item',
+    role: 'option',
+    '[class]': 'computedClass()',
+  },
+})
+export class CommandItemDirective {
+  readonly disabled = input<boolean>(false);
+  readonly class = input<string>('');
+  protected readonly computedClass = computed(() =>
+    cn(
+      "group/command-item relative flex cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none select-none data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 data-selected:bg-muted data-selected:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+      this.class(),
+    ),
+  );
+}
+
+@Directive({
+  selector: 'ui-command-shortcut, [uiCommandShortcut]',
+  standalone: true,
+  host: { 'data-slot': 'command-shortcut', '[class]': 'computedClass()' },
+})
+export class CommandShortcutDirective {
+  readonly class = input<string>('');
+  protected readonly computedClass = computed(() =>
+    cn('ml-auto text-xs tracking-widest text-muted-foreground group-data-selected/command-item:text-foreground', this.class()),
+  );
+}
