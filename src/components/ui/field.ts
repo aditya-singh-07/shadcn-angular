@@ -1,0 +1,131 @@
+import { Directive, computed, input } from '@angular/core';
+import { cn } from '@/lib/utils';
+
+@Directive({
+  selector: 'ui-field-set, fieldset[uiFieldSet]',
+  standalone: true,
+  host: {
+    'data-slot': 'field-set',
+    '[class]': 'computedClass()',
+  },
+})
+export class FieldSetDirective {
+  readonly class = input<string>('');
+  protected readonly computedClass = computed(() =>
+    cn('flex flex-col gap-4', this.class())
+  );
+}
+
+@Directive({
+  selector: 'ui-field-legend, legend[uiFieldLegend]',
+  standalone: true,
+  host: {
+    'data-slot': 'field-legend',
+    '[class]': 'computedClass()',
+  },
+})
+export class FieldLegendDirective {
+  readonly variant = input<'legend' | 'label'>('legend');
+  readonly class = input<string>('');
+  protected readonly computedClass = computed(() =>
+    cn(
+      'mb-1.5 font-medium',
+      this.variant() === 'legend' ? 'text-base' : 'text-sm',
+      this.class()
+    )
+  );
+}
+
+@Directive({
+  selector: 'ui-field-group, [uiFieldGroup]',
+  standalone: true,
+  host: {
+    'data-slot': 'field-group',
+    '[class]': 'computedClass()',
+  },
+})
+export class FieldGroupDirective {
+  readonly class = input<string>('');
+  protected readonly computedClass = computed(() =>
+    cn('group/field-group flex w-full flex-col gap-5', this.class())
+  );
+}
+
+@Directive({
+  selector: 'ui-field, [uiField]',
+  standalone: true,
+  host: {
+    'data-slot': 'field',
+    role: 'group',
+    '[attr.data-orientation]': 'orientation()',
+    '[attr.data-invalid]': 'invalid() || null',
+    '[class]': 'computedClass()',
+  },
+})
+export class FieldDirective {
+  readonly orientation = input<'vertical' | 'horizontal'>('vertical');
+  readonly invalid = input<boolean>(false);
+  readonly class = input<string>('');
+
+  protected readonly computedClass = computed(() =>
+    cn(
+      'group/field flex w-full gap-2 data-[invalid=true]:text-destructive',
+      this.orientation() === 'horizontal'
+        ? 'flex-row items-center justify-between'
+        : 'flex-col',
+      this.class()
+    )
+  );
+}
+
+@Directive({
+  selector: 'label[uiFieldLabel], ui-field-label',
+  standalone: true,
+  host: {
+    'data-slot': 'field-label',
+    '[class]': 'computedClass()',
+  },
+})
+export class FieldLabelDirective {
+  readonly class = input<string>('');
+  protected readonly computedClass = computed(() =>
+    cn(
+      'group/field-label flex w-fit items-center gap-2 text-sm leading-snug font-medium select-none group-data-[disabled=true]/field:opacity-50',
+      this.class()
+    )
+  );
+}
+
+@Directive({
+  selector: 'ui-field-description, p[uiFieldDescription]',
+  standalone: true,
+  host: {
+    'data-slot': 'field-description',
+    '[class]': 'computedClass()',
+  },
+})
+export class FieldDescriptionDirective {
+  readonly class = input<string>('');
+  protected readonly computedClass = computed(() =>
+    cn(
+      'text-left text-sm leading-normal font-normal text-muted-foreground',
+      this.class()
+    )
+  );
+}
+
+@Directive({
+  selector: 'ui-field-error, [uiFieldError]',
+  standalone: true,
+  host: {
+    'data-slot': 'field-error',
+    role: 'alert',
+    '[class]': 'computedClass()',
+  },
+})
+export class FieldErrorDirective {
+  readonly class = input<string>('');
+  protected readonly computedClass = computed(() =>
+    cn('text-sm font-normal text-destructive', this.class())
+  );
+}
