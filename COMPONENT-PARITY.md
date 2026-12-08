@@ -2,7 +2,7 @@
 
 Legend: 🆕 ported this pass · ✅ faithful · 🟡 close · 🟠 partial · 🔴 stub · ⬜ missing
 
-- Source: **114** · Angular present: **86** · Missing: **28**
+- Source: **114** · Angular present: **88** · Missing: **26**
 
 ## Present components
 
@@ -18,12 +18,14 @@ Legend: 🆕 ported this pass · ✅ faithful · 🟡 close · 🟠 partial · �
 | `message` | 🆕 ported (this pass) | 91 | 106 |
 | `ripple` | 🆕 ported (this pass) | 101 | 96 |
 | `tilt` | 🆕 ported (this pass) | 114 | 73 |
+| `toggle-group` | 🆕 ported (this pass) | 130 | 101 |
 | `bubble` | 🆕 ported (this pass) | 132 | 133 |
 | `trace` | 🆕 ported (this pass) | 164 | 82 |
 | `animated-beam` | 🆕 ported (this pass) | 188 | 162 |
 | `command` | 🆕 ported (this pass) | 196 | 194 |
 | `attachment` | 🆕 ported (this pass) | 207 | 168 |
 | `item` | 🆕 ported (this pass) | 208 | 182 |
+| `streaming-code` | 🆕 ported (this pass) | 219 | 80 |
 | `masonry` | 🆕 ported (this pass) | 232 | 195 |
 | `field` | 🆕 ported (this pass) | 238 | 158 |
 | `select` | 🆕 ported (this pass) | 238 | 357 |
@@ -31,23 +33,23 @@ Legend: 🆕 ported this pass · ✅ faithful · 🟡 close · 🟠 partial · �
 | `banner` | 🆕 ported (this pass) | 244 | 118 |
 | `context-menu` | 🆕 ported (this pass) | 270 | 238 |
 | `drawer` | 🆕 ported (this pass) | 275 | 162 |
+| `social-button` | 🆕 ported (this pass) | 281 | 162 |
 | `combobox` | 🆕 ported (this pass) | 297 | 298 |
+| `marquee` | 🆕 ported (this pass) | 306 | 140 |
 | `dropdown-menu` | 🆕 ported (this pass) | 311 | 318 |
+| `streaming-response` | 🆕 ported (this pass) | 352 | 94 |
+| `clipboard` | 🆕 ported (this pass) | 359 | 146 |
+| `indicator` | 🆕 ported (this pass) | 387 | 202 |
+| `counter` | 🆕 ported (this pass) | 398 | 139 |
+| `code-block` | 🆕 ported (this pass) | 2254 | 177 |
 | `prompt-input` | 🔴 stub | 1463 | 64 |
-| `code-block` | 🔴 stub | 2254 | 76 |
 | `data-grid` | 🔴 stub | 2535 | 146 |
 | `suggestion` | 🟠 partial | 57 | 41 |
-| `toggle-group` | 🟠 partial | 130 | 96 |
 | `shine-border` | 🟠 partial | 136 | 93 |
 | `tree` | 🟠 partial | 142 | 84 |
 | `input-group` | 🟠 partial | 158 | 78 |
 | `menubar` | 🟠 partial | 280 | 42 |
-| `social-button` | 🟠 partial | 281 | 47 |
-| `marquee` | 🟠 partial | 306 | 46 |
 | `range-slider` | 🟠 partial | 321 | 119 |
-| `clipboard` | 🟠 partial | 359 | 75 |
-| `indicator` | 🟠 partial | 387 | 82 |
-| `counter` | 🟠 partial | 398 | 136 |
 | `date-picker` | 🟠 partial | 488 | 158 |
 | `cookie-consent` | 🟠 partial | 499 | 136 |
 | `stepper` | 🟠 partial | 514 | 93 |
@@ -123,7 +125,5 @@ Legend: 🆕 ported this pass · ✅ faithful · 🟡 close · 🟠 partial · �
 | `scroll-shadow` |
 | `sidebar` |
 | `sortable` |
-| `streaming-code` |
-| `streaming-response` |
 | `tour` |
 | `video-player` |
