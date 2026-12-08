@@ -1,16 +1,12 @@
 # Component Parity — `shadcn-design-system` → `shadcn-angular`
 
-Legend: 🆕 ported this pass (source API/UI matched) · ✅ faithful · 🟡 close (minor divergence) · 🟠 partial (reduced API/features) · 🔴 stub · ⬜ missing
+Legend: 🆕 ported this pass · ✅ faithful · 🟡 close · 🟠 partial · 🔴 stub · ⬜ missing
 
-- Source components: **114**
-- Angular present: **86**
-- Missing: **28**
-
-> Status is heuristic (line-ratio + API surface). 🆕 rows were brought to source-parity in this pass.
+- Source: **114** · Angular present: **86** · Missing: **28**
 
 ## Present components
 
-| Component | Status | src lines | ang lines |
+| Component | Status | src | ang |
 |---|---|---:|---:|
 | `direction` | 🆕 ported (this pass) | 6 | 18 |
 | `scroll-area` | 🆕 ported (this pass) | 54 | 43 |
@@ -25,13 +21,16 @@ Legend: 🆕 ported this pass (source API/UI matched) · ✅ faithful · 🟡 cl
 | `bubble` | 🆕 ported (this pass) | 132 | 133 |
 | `trace` | 🆕 ported (this pass) | 164 | 82 |
 | `animated-beam` | 🆕 ported (this pass) | 188 | 162 |
+| `command` | 🆕 ported (this pass) | 196 | 194 |
 | `attachment` | 🆕 ported (this pass) | 207 | 168 |
 | `item` | 🆕 ported (this pass) | 208 | 182 |
 | `masonry` | 🆕 ported (this pass) | 232 | 195 |
 | `field` | 🆕 ported (this pass) | 238 | 158 |
 | `select` | 🆕 ported (this pass) | 238 | 357 |
+| `carousel` | 🆕 ported (this pass) | 242 | 287 |
 | `banner` | 🆕 ported (this pass) | 244 | 118 |
 | `context-menu` | 🆕 ported (this pass) | 270 | 238 |
+| `drawer` | 🆕 ported (this pass) | 275 | 162 |
 | `combobox` | 🆕 ported (this pass) | 297 | 298 |
 | `dropdown-menu` | 🆕 ported (this pass) | 311 | 318 |
 | `prompt-input` | 🔴 stub | 1463 | 64 |
@@ -42,9 +41,6 @@ Legend: 🆕 ported this pass (source API/UI matched) · ✅ faithful · 🟡 cl
 | `shine-border` | 🟠 partial | 136 | 93 |
 | `tree` | 🟠 partial | 142 | 84 |
 | `input-group` | 🟠 partial | 158 | 78 |
-| `command` | 🟠 partial | 196 | 116 |
-| `carousel` | 🟠 partial | 242 | 102 |
-| `drawer` | 🟠 partial | 275 | 113 |
 | `menubar` | 🟠 partial | 280 | 42 |
 | `social-button` | 🟠 partial | 281 | 47 |
 | `marquee` | 🟠 partial | 306 | 46 |
@@ -101,33 +97,33 @@ Legend: 🆕 ported this pass (source API/UI matched) · ✅ faithful · 🟡 cl
 
 ## Missing components
 
-| Component | Status |
-|---|---|
-| `attachments` | ⬜ missing |
-| `autocomplete` | ⬜ missing |
-| `chart` | ⬜ missing |
-| `code-block-highlight` | ⬜ missing |
-| `comparison` | ⬜ missing |
-| `confetti-cannon` | ⬜ missing |
-| `conversation` | ⬜ missing |
-| `form` | ⬜ missing |
-| `image-cropper` | ⬜ missing |
-| `image-popup` | ⬜ missing |
-| `kanban` | ⬜ missing |
-| `map` | ⬜ missing |
-| `mask-input` | ⬜ missing |
-| `mention` | ⬜ missing |
-| `message-scroller` | ⬜ missing |
-| `navigation-menu` | ⬜ missing |
-| `otp-input` | ⬜ missing |
-| `qr-code` | ⬜ missing |
-| `questionnaire` | ⬜ missing |
-| `repeater` | ⬜ missing |
-| `resizable-panels` | ⬜ missing |
-| `scroll-shadow` | ⬜ missing |
-| `sidebar` | ⬜ missing |
-| `sortable` | ⬜ missing |
-| `streaming-code` | ⬜ missing |
-| `streaming-response` | ⬜ missing |
-| `tour` | ⬜ missing |
-| `video-player` | ⬜ missing |
+| Component |
+|---|
+| `attachments` |
+| `autocomplete` |
+| `chart` |
+| `code-block-highlight` |
+| `comparison` |
+| `confetti-cannon` |
+| `conversation` |
+| `form` |
+| `image-cropper` |
+| `image-popup` |
+| `kanban` |
+| `map` |
+| `mask-input` |
+| `mention` |
+| `message-scroller` |
+| `navigation-menu` |
+| `otp-input` |
+| `qr-code` |
+| `questionnaire` |
+| `repeater` |
+| `resizable-panels` |
+| `scroll-shadow` |
+| `sidebar` |
+| `sortable` |
+| `streaming-code` |
+| `streaming-response` |
+| `tour` |
+| `video-player` |
