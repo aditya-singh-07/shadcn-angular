@@ -42,6 +42,7 @@ import { cn } from '@/lib/utils';
       </div>
     </ng-template>
   `,
+  host: { class: 'contents' },
 })
 export class SheetComponent implements OnDestroy {
   @ViewChild('sheetTpl', { static: true }) sheetTpl!: TemplateRef<unknown>;
@@ -58,15 +59,15 @@ export class SheetComponent implements OnDestroy {
     const s = this.side();
     const sideClasses =
       s === 'right'
-        ? 'h-full w-full border-l animate-in slide-in-from-right duration-200'
+        ? 'top-0 right-0 h-dvh w-full border-l animate-in slide-in-from-right duration-200'
         : s === 'left'
-          ? 'h-full w-full border-r animate-in slide-in-from-left duration-200'
+          ? 'top-0 left-0 h-dvh w-full border-r animate-in slide-in-from-left duration-200'
           : s === 'top'
-            ? 'w-full h-auto border-b animate-in slide-in-from-top duration-200'
-            : 'w-full h-auto border-t animate-in slide-in-from-bottom duration-200';
+            ? 'inset-x-0 top-0 w-full h-auto border-b animate-in slide-in-from-top duration-200'
+            : 'inset-x-0 bottom-0 w-full h-auto border-t animate-in slide-in-from-bottom duration-200';
 
     return cn(
-      'relative flex flex-col gap-4 bg-popover bg-clip-padding p-4 text-sm text-popover-foreground shadow-lg outline-none',
+      'absolute flex min-h-0 flex-col gap-4 bg-popover bg-clip-padding p-4 text-sm text-popover-foreground shadow-lg outline-none overflow-hidden',
       sideClasses,
       this.class()
     );

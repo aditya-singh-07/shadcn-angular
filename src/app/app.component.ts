@@ -1,5 +1,4 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { ThemeService } from '@/lib/theme.service';
 import {
   BadgeDirective,
   ButtonDirective,
@@ -16,6 +15,7 @@ import {
 } from './showcase/catalog';
 import { ShowcaseSidebarComponent } from './showcase/sidebar.component';
 import { ComponentPreviewComponent } from './showcase/component-preview.component';
+import { ThemePanelComponent } from './showcase/theme-panel.component';
 
 @Component({
   selector: 'app-root',
@@ -28,6 +28,7 @@ import { ComponentPreviewComponent } from './showcase/component-preview.componen
     ToasterComponent,
     ShowcaseSidebarComponent,
     ComponentPreviewComponent,
+    ThemePanelComponent,
   ],
   template: `
     <div class="flex h-screen overflow-hidden bg-background text-foreground">
@@ -72,15 +73,29 @@ import { ComponentPreviewComponent } from './showcase/component-preview.componen
                 Show All
               </button>
             }
-            <button uiButton variant="outline" size="sm" (click)="theme.toggle()">
-              {{ theme.isDark() ? 'Light' : 'Dark' }}
-            </button>
             <button
               uiButton
               size="sm"
               (click)="toast.show('shadcn-angular', { description: 'All ' + totalCount + ' components loaded.', variant: 'success' })"
             >
               Toast
+            </button>
+            <button
+              uiButton
+              variant="outline"
+              size="icon-sm"
+              aria-label="Customize theme"
+              aria-haspopup="dialog"
+              [attr.aria-expanded]="themeOpen()"
+              (click)="themeOpen.set(true)"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4">
+                <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
+                <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
+                <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
+                <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
+                <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" />
+              </svg>
             </button>
           </div>
         </header>
@@ -114,17 +129,21 @@ import { ComponentPreviewComponent } from './showcase/component-preview.componen
         </main>
       </div>
 
+      <ui-sheet [(open)]="themeOpen" side="right" class="h-full w-full max-w-sm gap-0 border-l-0 p-0">
+        <app-theme-panel />
+      </ui-sheet>
+
       <ui-toaster />
     </div>
   `,
 })
 export class AppComponent {
-  readonly theme = inject(ThemeService);
   readonly toast = inject(ToastService);
   protected readonly totalCount = COMPONENT_CATALOG.length;
 
   readonly selectedId = signal<string>('all');
   readonly mobileMenuOpen = signal(false);
+  readonly themeOpen = signal(false);
 
   protected readonly groupedItems = computed(() =>
     COMPONENT_CATEGORIES.map((category: ComponentCategory) => ({

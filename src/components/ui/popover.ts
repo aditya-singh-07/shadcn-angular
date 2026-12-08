@@ -19,13 +19,13 @@ import { cn } from '@/lib/utils';
   selector: 'ui-popover',
   standalone: true,
   template: `
-    <div #triggerWrapper class="inline-block" (click)="toggle()">
+    <div #triggerWrapper [class]="triggerWrapperClass()" (click)="toggle()">
       <ng-content select="[uiPopoverTrigger]" />
     </div>
     <ng-template #popoverTpl>
       <div
         data-slot="popover-content"
-        [class]="contentClass()"
+        [class]="contentClassComputed()"
       >
         <ng-content />
       </div>
@@ -46,11 +46,18 @@ export class PopoverComponent implements OnDestroy {
 
   readonly open = model<boolean>(false);
   readonly class = input<string>('');
+  readonly contentClass = input<string>('');
+  readonly triggerClass = input<string>('');
 
-  protected readonly contentClass = computed(() =>
+  protected readonly triggerWrapperClass = computed(() =>
+    cn('inline-block', this.triggerClass())
+  );
+
+  protected readonly contentClassComputed = computed(() =>
     cn(
       'z-50 flex w-72 flex-col gap-2.5 rounded-lg bg-popover p-2.5 text-sm text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-hidden animate-in fade-in-0 zoom-in-95 duration-100',
-      this.class()
+      this.class(),
+      this.contentClass()
     )
   );
 
