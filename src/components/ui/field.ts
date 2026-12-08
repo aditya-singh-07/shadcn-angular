@@ -129,3 +129,30 @@ export class FieldErrorDirective {
     cn('text-sm font-normal text-destructive', this.class())
   );
 }
+
+@Directive({
+  selector: 'ui-field-content, [uiFieldContent]',
+  standalone: true,
+  host: { 'data-slot': 'field-content', '[class]': 'computedClass()' },
+})
+export class FieldContentDirective {
+  readonly class = input<string>('');
+  protected readonly computedClass = computed(() =>
+    cn('group/field-content flex flex-1 flex-col gap-0.5 leading-snug', this.class()),
+  );
+}
+
+@Directive({
+  selector: 'ui-field-title, [uiFieldTitle]',
+  standalone: true,
+  host: { 'data-slot': 'field-label', '[class]': 'computedClass()' },
+})
+export class FieldTitleDirective {
+  readonly class = input<string>('');
+  protected readonly computedClass = computed(() =>
+    cn(
+      'flex w-fit items-center gap-2 text-sm font-medium group-data-[disabled=true]/field:opacity-50',
+      this.class(),
+    ),
+  );
+}

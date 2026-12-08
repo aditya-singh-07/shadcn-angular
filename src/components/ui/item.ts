@@ -150,3 +150,33 @@ export class ItemActionsDirective {
     cn('flex items-center gap-2', this.class())
   );
 }
+
+@Directive({
+  selector: 'ui-item-separator, [uiItemSeparator]',
+  standalone: true,
+  host: { 'data-slot': 'item-separator', role: 'separator', '[class]': 'computedClass()' },
+})
+export class ItemSeparatorDirective {
+  readonly class = input<string>('');
+  protected readonly computedClass = computed(() => cn('my-2 block h-px bg-border', this.class()));
+}
+
+@Directive({
+  selector: 'ui-item-header, [uiItemHeader]',
+  standalone: true,
+  host: { 'data-slot': 'item-header', '[class]': 'computedClass()' },
+})
+export class ItemHeaderDirective {
+  readonly class = input<string>('');
+  protected readonly computedClass = computed(() => cn('flex basis-full items-center justify-between gap-2', this.class()));
+}
+
+@Directive({
+  selector: 'ui-item-footer, [uiItemFooter]',
+  standalone: true,
+  host: { 'data-slot': 'item-footer', '[class]': 'computedClass()' },
+})
+export class ItemFooterDirective {
+  readonly class = input<string>('');
+  protected readonly computedClass = computed(() => cn('flex basis-full items-center justify-between gap-2', this.class()));
+}
