@@ -73,3 +73,74 @@ export class ClipboardComponent {
     setTimeout(() => this.copied.set(false), 1800);
   }
 }
+
+/* ---- Composable clipboard family (mirrors source) ---- */
+
+import { Directive, InjectionToken, inject } from '@angular/core';
+
+interface ClipboardCtx {
+  value: () => string;
+  copied: () => boolean;
+  copy: () => void;
+}
+
+export const CLIPBOARD_CTX = new InjectionToken<ClipboardCtx>('CLIPBOARD_CTX');
+
+@Component({
+  selector: 'ui-clipboard-root',
+  standalone: true,
+  template: `<div data-slot="clipboard" [class]="computedClass()"><ng-content /></div>`,
+  providers: [
+    {
+      provide: CLIPBOARD_CTX,
+      useFactory: (self: ClipboardRootComponent): ClipboardCtx => ({
+        value: () => self.value(),
+        copied: () => self.copied(),
+        copy: () => self.copy(),
+      }),
+      deps: [forwardRef(() => ClipboardRootComponent)],
+    },
+  ],
+  host: { class: 'contents' },
+})
+export class ClipboardRootComponent {
+  readonly value = input.required<string>();
+  readonly timeout = input<number>(2000);
+  readonly class = input<string>('');
+  protected readonly copied = signal(false);
+  protected readonly computedClass = computed(() => cn('flex w-full flex-col gap-2', this.class()));
+
+  copy(): void {
+    navigator.clipboard?.writeText(this.value());
+    this.copied.set(true);
+    setTimeout(() => this.copied.set(false), this.timeout());
+  }
+}
+
+import { forwardRef } from '@angular/core';
+
+@Directive({ selector: '[uiClipboardLabel], ui-clipboard-label', standalone: true, host: { 'data-slot': 'clipboard-label', class: 'block text-sm font-medium data-[disabled]:opacity-50' } })
+export class ClipboardLabelDirective {}
+
+@Directive({ selector: '[uiClipboardControl], ui-clipboard-control', standalone: true, host: { 'data-slot': 'clipboard-control', class: 'flex items-center gap-1 rounded-lg border border-input px-2 py-1 has-[[data-slot=clipboard-input]:focus-visible]:border-ring has-[[data-slot=clipboard-input]:focus-visible]:ring-3 has-[[data-slot=clipboard-input]:focus-visible]:ring-ring/50' } })
+export class ClipboardControlDirective {}
+
+@Directive({ selector: 'input[uiClipboardInput], ui-clipboard-input', standalone: true, host: { 'data-slot': 'clipboard-input', class: 'min-w-0 flex-1 truncate bg-transparent font-mono text-xs text-muted-foreground outline-none' } })
+export class ClipboardInputDirective {}
+
+@Directive({ selector: '[uiClipboardValueText], ui-clipboard-value-text', standalone: true, host: { 'data-slot': 'clipboard-value-text', class: 'truncate' } })
+export class ClipboardValueTextDirective {}
+
+@Directive({
+  selector: '[uiClipboardTrigger], [uiClipboardInputTrigger]',
+  standalone: true,
+  host: { 'data-slot': 'clipboard-trigger', type: 'button', '(click)': 'ctx?.copy()' },
+})
+export class ClipboardTriggerDirective {
+  protected readonly ctx = inject(CLIPBOARD_CTX, { optional: true });
+}
+
+@Directive({ selector: '[uiClipboardIndicator], ui-clipboard-indicator', standalone: true, host: { 'data-slot': 'clipboard-indicator', '[attr.data-copied]': 'ctx?.copied() ? "" : null', class: 'inline-flex shrink-0 items-center gap-1.5 data-[copied]:animate-in data-[copied]:zoom-in-75' } })
+export class ClipboardIndicatorDirective {
+  protected readonly ctx = inject(CLIPBOARD_CTX, { optional: true });
+}
