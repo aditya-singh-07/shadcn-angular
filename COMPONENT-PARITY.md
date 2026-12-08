@@ -1,52 +1,53 @@
 # Component Parity — `shadcn-design-system` → `shadcn-angular`
 
-Legend: 🆕 newly ported (this pass) · ✅ faithful · 🟡 close (minor divergence) · 🟠 partial (reduced API/features) · 🔴 stub · ⬜ missing
+Legend: 🆕 ported this pass (source API/UI matched) · ✅ faithful · 🟡 close (minor divergence) · 🟠 partial (reduced API/features) · 🔴 stub · ⬜ missing
 
 - Source components: **114**
 - Angular present: **86**
 - Missing: **28**
 
-> Status is a heuristic (line-ratio + API surface). 🆕 rows were ported to match source API/UI in this pass.
+> Status is heuristic (line-ratio + API surface). 🆕 rows were brought to source-parity in this pass.
 
 ## Present components
 
 | Component | Status | src lines | ang lines |
 |---|---|---:|---:|
-| `direction` | 🆕 newly ported | 6 | 18 |
-| `marker` | 🆕 newly ported | 70 | 64 |
-| `star-rating` | 🆕 newly ported | 87 | 97 |
-| `ripple` | 🆕 newly ported | 101 | 96 |
-| `tilt` | 🆕 newly ported | 114 | 73 |
-| `trace` | 🆕 newly ported | 164 | 82 |
-| `animated-beam` | 🆕 newly ported | 188 | 162 |
-| `attachment` | 🆕 newly ported | 207 | 168 |
-| `masonry` | 🆕 newly ported | 232 | 195 |
+| `direction` | 🆕 ported (this pass) | 6 | 18 |
+| `scroll-area` | 🆕 ported (this pass) | 54 | 43 |
+| `native-select` | 🆕 ported (this pass) | 60 | 88 |
+| `marker` | 🆕 ported (this pass) | 70 | 64 |
+| `shimmer` | 🆕 ported (this pass) | 77 | 55 |
+| `progress` | 🆕 ported (this pass) | 82 | 92 |
+| `star-rating` | 🆕 ported (this pass) | 87 | 97 |
+| `message` | 🆕 ported (this pass) | 91 | 106 |
+| `ripple` | 🆕 ported (this pass) | 101 | 96 |
+| `tilt` | 🆕 ported (this pass) | 114 | 73 |
+| `bubble` | 🆕 ported (this pass) | 132 | 133 |
+| `trace` | 🆕 ported (this pass) | 164 | 82 |
+| `animated-beam` | 🆕 ported (this pass) | 188 | 162 |
+| `attachment` | 🆕 ported (this pass) | 207 | 168 |
+| `item` | 🆕 ported (this pass) | 208 | 182 |
+| `masonry` | 🆕 ported (this pass) | 232 | 195 |
+| `field` | 🆕 ported (this pass) | 238 | 158 |
+| `select` | 🆕 ported (this pass) | 238 | 357 |
+| `banner` | 🆕 ported (this pass) | 244 | 118 |
+| `context-menu` | 🆕 ported (this pass) | 270 | 238 |
+| `combobox` | 🆕 ported (this pass) | 297 | 298 |
+| `dropdown-menu` | 🆕 ported (this pass) | 311 | 318 |
 | `prompt-input` | 🔴 stub | 1463 | 64 |
 | `code-block` | 🔴 stub | 2254 | 76 |
 | `data-grid` | 🔴 stub | 2535 | 146 |
-| `scroll-area` | 🟠 partial | 54 | 27 |
 | `suggestion` | 🟠 partial | 57 | 41 |
-| `native-select` | 🟠 partial | 60 | 23 |
-| `shimmer` | 🟠 partial | 77 | 21 |
-| `progress` | 🟠 partial | 82 | 41 |
-| `message` | 🟠 partial | 91 | 35 |
 | `toggle-group` | 🟠 partial | 130 | 96 |
-| `bubble` | 🟠 partial | 132 | 52 |
 | `shine-border` | 🟠 partial | 136 | 93 |
 | `tree` | 🟠 partial | 142 | 84 |
 | `input-group` | 🟠 partial | 158 | 78 |
 | `command` | 🟠 partial | 196 | 116 |
-| `item` | 🟠 partial | 208 | 152 |
-| `field` | 🟠 partial | 238 | 131 |
 | `carousel` | 🟠 partial | 242 | 102 |
-| `banner` | 🟠 partial | 244 | 60 |
-| `context-menu` | 🟠 partial | 270 | 92 |
 | `drawer` | 🟠 partial | 275 | 113 |
 | `menubar` | 🟠 partial | 280 | 42 |
 | `social-button` | 🟠 partial | 281 | 47 |
-| `combobox` | 🟠 partial | 297 | 201 |
 | `marquee` | 🟠 partial | 306 | 46 |
-| `dropdown-menu` | 🟠 partial | 311 | 160 |
 | `range-slider` | 🟠 partial | 321 | 119 |
 | `clipboard` | 🟠 partial | 359 | 75 |
 | `indicator` | 🟠 partial | 387 | 82 |
@@ -67,7 +68,6 @@ Legend: 🆕 newly ported (this pass) · ✅ faithful · 🟡 close (minor diver
 | `dialog` | 🟡 close | 193 | 171 |
 | `alert-dialog` | 🟡 close | 199 | 180 |
 | `color-picker` | 🟡 close | 232 | 194 |
-| `select` | 🟡 close | 238 | 209 |
 | `spinner` | ✅ faithful | 10 | 34 |
 | `skeleton` | ✅ faithful | 13 | 18 |
 | `textarea` | ✅ faithful | 17 | 21 |
