@@ -1,5 +1,7 @@
-import { Directive, computed, input } from '@angular/core';
+import { Component, Directive, computed, input } from '@angular/core';
+import { cva } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
+import { buttonVariants, type ButtonVariants } from './button';
 
 @Directive({
   selector: 'ui-input-group, [uiInputGroup]',
@@ -74,5 +76,56 @@ export class InputGroupTextDirective {
       "flex items-center gap-2 text-sm text-muted-foreground [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
       this.class()
     )
+  );
+}
+
+const inputGroupButtonVariants = cva('flex items-center gap-2 text-sm shadow-none', {
+  variants: {
+    size: {
+      xs: "h-6 gap-1 rounded-[calc(var(--radius)-3px)] px-1.5 [&>svg:not([class*='size-'])]:size-3.5",
+      sm: '',
+      'icon-xs': 'size-6 rounded-[calc(var(--radius)-3px)] p-0',
+      'icon-sm': 'size-8 p-0',
+    },
+  },
+  defaultVariants: { size: 'xs' },
+});
+
+@Component({
+  selector: 'button[uiInputGroupButton], ui-input-group-button',
+  standalone: true,
+  template: `<ng-content />`,
+  host: {
+    'data-slot': 'input-group-button',
+    '[attr.type]': 'type()',
+    '[attr.data-size]': 'size()',
+    '[class]': 'computedClass()',
+  },
+})
+export class InputGroupButtonComponent {
+  readonly type = input<'button' | 'submit' | 'reset'>('button');
+  readonly variant = input<ButtonVariants['variant']>('ghost');
+  readonly size = input<'xs' | 'sm' | 'icon-xs' | 'icon-sm'>('xs');
+  readonly class = input<string>('');
+  protected readonly computedClass = computed(() =>
+    cn(buttonVariants({ variant: this.variant(), size: undefined }), inputGroupButtonVariants({ size: this.size() }), this.class()),
+  );
+}
+
+@Directive({
+  selector: 'textarea[uiInputGroupTextarea], [uiInputGroupTextarea]',
+  standalone: true,
+  host: {
+    'data-slot': 'input-group-control',
+    '[class]': 'computedClass()',
+  },
+})
+export class InputGroupTextareaDirective {
+  readonly class = input<string>('');
+  protected readonly computedClass = computed(() =>
+    cn(
+      'flex-1 resize-none rounded-none border-0 bg-transparent py-2 shadow-none ring-0 focus-visible:ring-0 disabled:bg-transparent dark:bg-transparent dark:disabled:bg-transparent',
+      this.class(),
+    ),
   );
 }
