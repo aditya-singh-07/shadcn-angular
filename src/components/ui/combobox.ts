@@ -199,3 +199,100 @@ export class ComboboxComponent<T = string> implements ControlValueAccessor, OnDe
     this.detachOverlay();
   }
 }
+
+/* ---- Composable family (mirrors source `combobox`) ---- */
+
+import { Directive, InjectionToken } from '@angular/core';
+
+interface ComboboxCtx {
+  open: () => boolean;
+  toggle: () => void;
+  close: () => void;
+}
+
+export const COMBOBOX_CTX = new InjectionToken<ComboboxCtx>('COMBOBOX_CTX');
+
+@Component({
+  selector: 'ui-combobox-primitive',
+  standalone: true,
+  providers: [
+    {
+      provide: COMBOBOX_CTX,
+      useFactory: (self: ComboboxPrimitiveComponent): ComboboxCtx => ({
+        open: () => self.opened(),
+        toggle: () => self.toggleOpen(),
+        close: () => self.close(),
+      }),
+      deps: [forwardRef(() => ComboboxPrimitiveComponent)],
+    },
+  ],
+  template: `
+    <div class="relative inline-block" data-slot="combobox">
+      <ng-content select="[uiComboboxTrigger], [uiComboboxChips], [uiComboboxInput]" />
+      @if (opened()) {
+        <div class="absolute left-0 top-[calc(100%+4px)] z-50 w-full min-w-[12rem] overflow-hidden rounded-lg border bg-popover text-popover-foreground shadow-md">
+          <ng-content select="[uiComboboxContent]" />
+        </div>
+      }
+    </div>
+  `,
+  host: { class: 'contents' },
+})
+export class ComboboxPrimitiveComponent {
+  protected readonly opened = signal(false);
+  toggleOpen(): void {
+    this.opened.update((v) => !v);
+  }
+  close(): void {
+    this.opened.set(false);
+  }
+}
+
+@Directive({ selector: '[uiComboboxTrigger]', standalone: true, host: { 'data-slot': 'combobox-trigger', role: 'combobox', '(click)': 'ctx.toggle()' } })
+export class ComboboxTriggerDirective {
+  protected readonly ctx = inject(COMBOBOX_CTX, { optional: true });
+}
+
+@Directive({ selector: 'ui-combobox-value, [uiComboboxValue]', standalone: true, host: { 'data-slot': 'combobox-value', class: 'flex-1 text-left' } })
+export class ComboboxValueDirective {}
+
+@Directive({ selector: 'ui-combobox-input, [uiComboboxInput]', standalone: true, host: { 'data-slot': 'combobox-input', class: 'flex h-8 w-full bg-transparent px-2.5 text-sm outline-none placeholder:text-muted-foreground' } })
+export class ComboboxInputDirective {}
+
+@Directive({ selector: 'ui-combobox-content, [uiComboboxContent]', standalone: true, host: { 'data-slot': 'combobox-content', class: 'block max-h-60 overflow-y-auto p-1' } })
+export class ComboboxContentDirective {}
+
+@Directive({ selector: 'ui-combobox-list, [uiComboboxList]', standalone: true, host: { 'data-slot': 'combobox-list', class: 'block' } })
+export class ComboboxListDirective {}
+
+@Directive({ selector: 'ui-combobox-item, button[uiComboboxItem], [uiComboboxItem]', standalone: true, host: { 'data-slot': 'combobox-item', role: 'option', '[class]': 'computedClass()' } })
+export class ComboboxItemDirective {
+  readonly class = input<string>('');
+  protected readonly computedClass = computed(() =>
+    cn('relative flex cursor-pointer items-center gap-2 rounded-md py-1.5 px-2 text-sm outline-none select-none hover:bg-accent hover:text-accent-foreground', this.class()),
+  );
+}
+
+@Directive({ selector: 'ui-combobox-group, [uiComboboxGroup]', standalone: true, host: { 'data-slot': 'combobox-group', class: 'block' } })
+export class ComboboxGroupDirective {}
+
+@Directive({ selector: 'ui-combobox-label, [uiComboboxLabel]', standalone: true, host: { 'data-slot': 'combobox-label', class: 'block px-2 py-1.5 text-xs font-medium text-muted-foreground' } })
+export class ComboboxLabelDirective {}
+
+@Directive({ selector: 'ui-combobox-empty, [uiComboboxEmpty]', standalone: true, host: { 'data-slot': 'combobox-empty', class: 'block py-4 text-center text-xs text-muted-foreground' } })
+export class ComboboxEmptyDirective {}
+
+@Directive({ selector: 'ui-combobox-separator, [uiComboboxSeparator]', standalone: true, host: { 'data-slot': 'combobox-separator', class: 'pointer-events-none -mx-1 my-1 block h-px bg-border' } })
+export class ComboboxSeparatorDirective {}
+
+@Directive({ selector: 'ui-combobox-clear, [uiComboboxClear]', standalone: true, host: { 'data-slot': 'combobox-clear', class: 'ml-auto shrink-0 text-muted-foreground hover:text-foreground cursor-pointer' } })
+export class ComboboxClearDirective {}
+
+@Directive({ selector: 'ui-combobox-chips, [uiComboboxChips]', standalone: true, host: { 'data-slot': 'combobox-chips', class: 'flex flex-wrap items-center gap-1 rounded-lg border border-input p-1' } })
+export class ComboboxChipsDirective {}
+
+@Directive({ selector: 'ui-combobox-chip, [uiComboboxChip]', standalone: true, host: { 'data-slot': 'combobox-chip', class: 'inline-flex items-center gap-1 rounded-md bg-secondary px-1.5 py-0.5 text-xs text-secondary-foreground' } })
+export class ComboboxChipDirective {}
+
+@Directive({ selector: 'ui-combobox-chips-input, [uiComboboxChipsInput]', standalone: true, host: { 'data-slot': 'combobox-chips-input', class: 'h-7 min-w-16 flex-1 bg-transparent px-1 text-sm outline-none' } })
+export class ComboboxChipsInputDirective {}
