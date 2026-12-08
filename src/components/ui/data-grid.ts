@@ -1,4 +1,4 @@
-import { Component, computed, input, signal } from '@angular/core';
+import { Component, computed, input, output, signal } from '@angular/core';
 import { cn } from '@/lib/utils';
 
 export interface DataGridColumn<T = Record<string, unknown>> {
@@ -29,6 +29,11 @@ export interface DataGridColumn<T = Record<string, unknown>> {
         <table class="w-full text-sm">
           <thead class="border-b bg-muted/40">
             <tr>
+              @if (selectable()) {
+                <th class="h-10 w-10 px-3">
+                  <input type="checkbox" (change)="toggleAll($any($event.target).checked)" [checked]="allSelected()" aria-label="Select all" class="size-3.5 cursor-pointer" />
+                </th>
+              }
               @for (col of columns(); track col.key) {
                 <th class="h-10 px-4 text-left font-medium text-foreground">
                   @if (col.sortable !== false) {
@@ -52,13 +57,18 @@ export interface DataGridColumn<T = Record<string, unknown>> {
           <tbody>
             @for (row of pagedData(); track $index) {
               <tr class="border-b last:border-0 hover:bg-muted/40 transition-colors">
+                @if (selectable()) {
+                  <td class="w-10 px-3">
+                    <input type="checkbox" (change)="toggleRow($index)" [checked]="isSelected(pagedIndex($index))" aria-label="Select row" class="size-3.5 cursor-pointer" />
+                  </td>
+                }
                 @for (col of columns(); track col.key) {
                   <td class="px-4 py-2.5">{{ row[col.key] }}</td>
                 }
               </tr>
             } @empty {
               <tr>
-                <td [attr.colspan]="columns().length" class="py-8 text-center text-muted-foreground">
+                <td [attr.colspan]="columns().length + (selectable() ? 1 : 0)" class="py-8 text-center text-muted-foreground">
                   No matching records.
                 </td>
               </tr>
@@ -97,7 +107,11 @@ export class DataGridComponent<T extends Record<string, unknown> = Record<string
   readonly data = input<T[]>([]);
   readonly columns = input<DataGridColumn<T>[]>([]);
   readonly pageSize = input<number>(5);
+  readonly selectable = input<boolean>(false);
   readonly class = input<string>('');
+
+  readonly selectionChange = output<T[]>();
+  protected readonly selectedRows = signal<Set<number>>(new Set());
 
   protected readonly search = signal('');
   protected readonly sortKey = signal<string | null>(null);
@@ -134,6 +148,48 @@ export class DataGridComponent<T extends Record<string, unknown> = Record<string
   protected readonly computedClass = computed(() =>
     cn('overflow-hidden rounded-xl border bg-card text-card-foreground', this.class())
   );
+
+  protected pagedIndex(localIndex: number): number {
+    return this.page() * this.pageSize() + localIndex;
+  }
+
+  protected isSelected(index: number): boolean {
+    return this.selectedRows().has(index);
+  }
+
+  protected readonly allSelected = computed(() => {
+    const paged = this.pagedData();
+    return paged.length > 0 && paged.every((_, i) => this.selectedRows().has(this.pagedIndex(i)));
+  });
+
+  protected toggleRow(localIndex: number): void {
+    const idx = this.pagedIndex(localIndex);
+    this.selectedRows.update((set) => {
+      const next = new Set(set);
+      if (next.has(idx)) next.delete(idx);
+      else next.add(idx);
+      return next;
+    });
+    this.emitSelection();
+  }
+
+  protected toggleAll(checked: boolean): void {
+    this.selectedRows.update((set) => {
+      const next = new Set(set);
+      this.pagedData().forEach((_, i) => {
+        const idx = this.pagedIndex(i);
+        if (checked) next.add(idx);
+        else next.delete(idx);
+      });
+      return next;
+    });
+    this.emitSelection();
+  }
+
+  private emitSelection(): void {
+    const all = this.sortedData();
+    this.selectionChange.emit([...this.selectedRows()].map((i) => all[i]).filter(Boolean));
+  }
 
   toggleSort(key: string): void {
     if (this.sortKey() === key) {
