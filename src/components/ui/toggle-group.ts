@@ -17,20 +17,26 @@ import { toggleVariants, type ToggleVariants } from './toggle';
     role: 'group',
     '[attr.data-variant]': 'variant()',
     '[attr.data-size]': 'size()',
+    '[attr.data-spacing]': 'spacing()',
+    '[attr.data-orientation]': 'orientation()',
+    '[style.--gap]': 'spacing()',
     '[class]': 'computedClass()',
   },
 })
 export class ToggleGroupDirective {
   readonly type = input<'single' | 'multiple'>('single');
-  readonly value = model<string | string[]>('');
+  readonly multiple = input<boolean | undefined>(undefined);
+  readonly value = model<string | string[] | undefined>(undefined);
   readonly variant = input<ToggleVariants['variant']>('default');
   readonly size = input<ToggleVariants['size']>('default');
+  readonly spacing = input<number>(2);
+  readonly orientation = input<'horizontal' | 'vertical'>('horizontal');
   readonly disabled = input<boolean>(false);
   readonly class = input<string>('');
 
   protected readonly computedClass = computed(() =>
     cn(
-      'group/toggle-group flex w-fit flex-row items-center gap-0 rounded-lg data-[variant=outline]:shadow-xs',
+      'group/toggle-group flex w-fit flex-row items-center gap-(--spacing(var(--gap))) rounded-lg data-[size=sm]:rounded-[min(var(--radius-md),10px)] data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch',
       this.class()
     )
   );
@@ -43,13 +49,13 @@ export class ToggleGroupDirective {
   toggle(itemVal: string): void {
     if (this.disabled()) return;
     const current = this.value();
-    if (this.type() === 'multiple') {
+    if ((this.multiple() ?? this.type() === 'multiple')) {
       const arr = Array.isArray(current) ? current : current ? [current] : [];
       this.value.set(
         arr.includes(itemVal) ? arr.filter((v) => v !== itemVal) : [...arr, itemVal]
       );
     } else {
-      const str = Array.isArray(current) ? (current[0] ?? '') : current;
+      const str = Array.isArray(current) ? (current[0] ?? '') : (current ?? '');
       this.value.set(str === itemVal ? '' : itemVal);
     }
   }
@@ -82,8 +88,7 @@ export class ToggleGroupItemComponent {
   protected readonly computedClass = computed(() =>
     cn(
       toggleVariants({ variant: this.group.variant(), size: this.group.size() }),
-      'w-auto min-w-0 shrink-0 px-3 focus:z-10 focus-visible:z-10 first:rounded-l-lg last:rounded-r-lg rounded-none',
-      this.group.variant() === 'outline' && 'border-l-0 first:border-l',
+      'shrink-0 group-data-[spacing=0]/toggle-group:rounded-none group-data-[spacing=0]/toggle-group:px-2 focus:z-10 focus-visible:z-10 group-data-[orientation=horizontal]/toggle-group:data-[spacing=0]:first:rounded-l-lg group-data-[orientation=vertical]/toggle-group:data-[spacing=0]:first:rounded-t-lg group-data-[orientation=horizontal]/toggle-group:data-[spacing=0]:last:rounded-r-lg group-data-[orientation=vertical]/toggle-group:data-[spacing=0]:last:rounded-b-lg group-data-[orientation=horizontal]/toggle-group:data-[spacing=0]:data-[variant=outline]:border-l-0 group-data-[orientation=vertical]/toggle-group:data-[spacing=0]:data-[variant=outline]:border-t-0 group-data-[orientation=horizontal]/toggle-group:data-[spacing=0]:data-[variant=outline]:first:border-l group-data-[orientation=vertical]/toggle-group:data-[spacing=0]:data-[variant=outline]:first:border-t',
       this.class()
     )
   );
