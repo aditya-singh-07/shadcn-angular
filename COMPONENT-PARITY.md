@@ -1,6 +1,6 @@
 # Component Parity — `shadcn-design-system` → `shadcn-angular`
 
-Legend: 🆕 ported this pass · ✅ faithful · 🟡 close · 🟠 partial · 🔴 stub · ⬜ missing
+Legend: 🆕 ported this pass · ✅ faithful · 🟡 close (functional, different structure/API) · 🟠 partial · 🔴 stub · ⬜ missing
 
 - Source: **114** · Angular present: **88** · Missing: **26**
 
@@ -49,23 +49,23 @@ Legend: 🆕 ported this pass · ✅ faithful · 🟡 close · 🟠 partial · �
 | `prompt-input` | 🆕 ported (this pass) | 1463 | 172 |
 | `code-block` | 🆕 ported (this pass) | 2254 | 177 |
 | `data-grid` | 🆕 ported (this pass) | 2535 | 202 |
-| `tree` | 🟠 partial | 142 | 84 |
-| `range-slider` | 🟠 partial | 321 | 119 |
-| `date-picker` | 🟠 partial | 488 | 158 |
-| `cookie-consent` | 🟠 partial | 499 | 136 |
-| `time-picker` | 🟠 partial | 519 | 149 |
 | `badge` | 🟡 close | 58 | 46 |
 | `button` | 🟡 close | 67 | 60 |
 | `button-group` | 🟡 close | 87 | 82 |
 | `divider` | 🟡 close | 90 | 72 |
 | `breadcrumb` | 🟡 close | 124 | 111 |
 | `popover` | 🟡 close | 125 | 111 |
+| `tree` | 🟡 close | 142 | 84 |
 | `sheet` | 🟡 close | 161 | 124 |
 | `password-input` | 🟡 close | 164 | 135 |
 | `number-input` | 🟡 close | 173 | 152 |
 | `dialog` | 🟡 close | 193 | 171 |
 | `alert-dialog` | 🟡 close | 199 | 180 |
 | `color-picker` | 🟡 close | 232 | 194 |
+| `range-slider` | 🟡 close | 321 | 119 |
+| `date-picker` | 🟡 close | 488 | 158 |
+| `cookie-consent` | 🟡 close | 499 | 136 |
+| `time-picker` | 🟡 close | 519 | 149 |
 | `spinner` | ✅ faithful | 10 | 34 |
 | `skeleton` | ✅ faithful | 13 | 18 |
 | `textarea` | ✅ faithful | 17 | 21 |
