@@ -85,7 +85,7 @@ function hexToHsv(hex: string): { h: number; s: number; v: number } | null {
         />
       </div>
 
-      <!-- Swatch + Hex Input -->
+      <!-- Swatch + Hex Input + Eyedropper -->
       <div class="flex items-center gap-2">
         <span
           data-slot="color-picker-swatch"
@@ -100,6 +100,15 @@ function hexToHsv(hex: string): { h: number; s: number; v: number } | null {
           aria-label="Hex color"
           class="h-7 w-full rounded-md border border-input bg-transparent px-2 font-mono text-xs uppercase outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 dark:bg-input/30"
         />
+        <button
+          type="button"
+          [disabled]="isDisabled()"
+          (click)="pickFromScreen()"
+          aria-label="Pick from screen"
+          class="inline-flex size-7 shrink-0 items-center justify-center rounded-md border border-input bg-background text-muted-foreground hover:bg-muted hover:text-foreground disabled:opacity-50 cursor-pointer"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="size-3.5" aria-hidden="true"><path d="m2 22 1-1h3l9-9"/><path d="M3 21v-3l9-9"/><path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z"/></svg>
+        </button>
       </div>
     </div>
   `,
@@ -162,6 +171,18 @@ export class ColorPickerComponent implements ControlValueAccessor {
       this.val.set(parsed.v);
       this.onChange(raw);
       this.onTouched();
+    }
+  }
+
+  async pickFromScreen(): Promise<void> {
+    if (this.isDisabled()) return;
+    const w = window as unknown as { EyeDropper?: new () => { open: () => Promise<{ sRGBHex: string }> } };
+    if (!w.EyeDropper) return;
+    try {
+      const res = await new w.EyeDropper().open();
+      if (res?.sRGBHex) this.onHexInput(res.sRGBHex);
+    } catch {
+      // user cancelled eyedropper
     }
   }
 

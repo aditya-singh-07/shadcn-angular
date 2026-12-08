@@ -1,6 +1,7 @@
 import { Component, inject, input, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import type { CatalogItem } from './catalog';
+import { KanbanDemoComponent } from './kanban-demo.component';
 import {
   AccordionContentComponent,
   AccordionDirective,
@@ -11,6 +12,46 @@ import {
   AlertDialogComponent,
   AlertDirective,
   AlertTitleDirective,
+  AnimatedBeamComponent,
+  AttachmentComponent,
+  AttachmentsDirective,
+  AutocompleteComponent,
+  ChartComponent,
+  ComparisonComponent,
+  ConfettiCannonComponent,
+  ConversationComponent,
+  DirectionDirective,
+  FormDescriptionDirective,
+  FormItemDirective,
+  FormLabelDirective,
+  FormMessageDirective,
+  ImageCropperComponent,
+  ImagePopupComponent,
+  KanbanComponent,
+  MapComponent,
+  MarkerComponent,
+  MaskInputComponent,
+  MasonryDirective,
+  MentionComponent,
+  MessageScrollerComponent,
+  NavigationMenuComponent,
+  QrCodeComponent,
+  QuestionnaireComponent,
+  RepeaterComponent,
+  RichTextEditorComponent,
+  RippleComponent,
+  ScrollShadowComponent,
+  SidebarContentDirective,
+  SidebarDirective,
+  SidebarHeaderDirective,
+  SidebarMenuButtonComponent,
+  SortableComponent,
+  StreamingCodeComponent,
+  StreamingResponseComponent,
+  TiltComponent,
+  TourComponent,
+  TraceComponent,
+  VideoPlayerComponent,
   AspectRatioComponent,
   AvatarBadgeDirective,
   AvatarDirective,
@@ -155,16 +196,61 @@ import {
   standalone: true,
   imports: [
     FormsModule,
+    KanbanDemoComponent,
     AccordionDirective,
     AccordionItemDirective,
     AccordionTriggerComponent,
     AccordionContentComponent,
     AlertDirective,
     AlertTitleDirective,
+  AnimatedBeamComponent,
+  AttachmentComponent,
+  AttachmentsDirective,
+  AutocompleteComponent,
+  ChartComponent,
+  ComparisonComponent,
+  ConfettiCannonComponent,
+  ConversationComponent,
+  DirectionDirective,
+  FormDescriptionDirective,
+  FormItemDirective,
+  FormLabelDirective,
+  FormMessageDirective,
+  ImageCropperComponent,
+  ImagePopupComponent,
+  KanbanComponent,
+  MapComponent,
+  MarkerComponent,
+  MaskInputComponent,
+  MasonryDirective,
+  MentionComponent,
+  MessageScrollerComponent,
+  NavigationMenuComponent,
+  QrCodeComponent,
+  QuestionnaireComponent,
+  RepeaterComponent,
+  RichTextEditorComponent,
+  RippleComponent,
+  ScrollShadowComponent,
+  SidebarContentDirective,
+  SidebarDirective,
+  SidebarHeaderDirective,
+  SidebarMenuButtonComponent,
+  SortableComponent,
+  StreamingCodeComponent,
+  StreamingResponseComponent,
+  TiltComponent,
+  TourComponent,
+  TraceComponent,
+  VideoPlayerComponent,
     AlertDescriptionDirective,
     AlertActionDirective,
     AlertDialogComponent,
+    AnimatedBeamComponent,
     AspectRatioComponent,
+    AttachmentComponent,
+    AttachmentsDirective,
+    AutocompleteComponent,
     AvatarDirective,
     AvatarFallbackDirective,
     AvatarBadgeDirective,
@@ -192,6 +278,7 @@ import {
     CardContentDirective,
     CardFooterDirective,
     CarouselComponent,
+    ChartComponent,
     CheckboxComponent,
     ClipboardComponent,
     CodeBlockComponent,
@@ -201,7 +288,10 @@ import {
     ColorPickerComponent,
     ComboboxComponent,
     CommandComponent,
+    ComparisonComponent,
+    ConfettiCannonComponent,
     ContextMenuComponent,
+    ConversationComponent,
     CookieConsentComponent,
     CounterComponent,
     DataGridComponent,
@@ -211,6 +301,7 @@ import {
     DialogTitleDirective,
     DialogDescriptionDirective,
     DialogFooterDirective,
+    DirectionDirective,
     DividerComponent,
     DrawerComponent,
     DropdownMenuComponent,
@@ -227,7 +318,13 @@ import {
     FieldLabelDirective,
     FieldDescriptionDirective,
     FieldErrorDirective,
+    FormItemDirective,
+    FormLabelDirective,
+    FormDescriptionDirective,
+    FormMessageDirective,
     HoverCardComponent,
+    ImageCropperComponent,
+    ImagePopupComponent,
     IndicatorComponent,
     InputDirective,
     InputGroupDirective,
@@ -241,14 +338,22 @@ import {
     ItemTitleDirective,
     ItemDescriptionDirective,
     ItemActionsDirective,
+    KanbanComponent,
     KbdDirective,
     KbdGroupDirective,
     LabelDirective,
+    MapComponent,
+    MarkerComponent,
     MarqueeComponent,
+    MaskInputComponent,
+    MasonryDirective,
+    MentionComponent,
     MenubarDirective,
     MenubarTriggerComponent,
     MessageComponent,
+    MessageScrollerComponent,
     NativeSelectDirective,
+    NavigationMenuComponent,
     NumberInputComponent,
     PaginationDirective,
     PaginationContentDirective,
@@ -260,22 +365,35 @@ import {
     PopoverComponent,
     ProgressComponent,
     PromptInputComponent,
+    QrCodeComponent,
+    QuestionnaireComponent,
     RadioGroupDirective,
     RadioGroupItemComponent,
     RangeSliderComponent,
     RatingComponent,
+    RepeaterComponent,
     ResizableComponent,
+    RichTextEditorComponent,
+    RippleComponent,
     ScrollAreaComponent,
+    ScrollShadowComponent,
     SelectComponent,
     SeparatorDirective,
     SheetComponent,
     ShimmerComponent,
     ShineBorderComponent,
+    SidebarDirective,
+    SidebarHeaderDirective,
+    SidebarContentDirective,
+    SidebarMenuButtonComponent,
     SkeletonDirective,
     SliderComponent,
     SocialButtonComponent,
+    SortableComponent,
     SpinnerComponent,
     StepperComponent,
+    StreamingCodeComponent,
+    StreamingResponseComponent,
     SuggestionComponent,
     SuggestionsDirective,
     SwitchComponent,
@@ -291,13 +409,17 @@ import {
     TabsTriggerComponent,
     TabsContentComponent,
     TextareaDirective,
+    TiltComponent,
     TimePickerComponent,
     TimelineComponent,
     ToggleComponent,
     ToggleGroupDirective,
     ToggleGroupItemComponent,
     TooltipDirective,
+    TourComponent,
+    TraceComponent,
     TreeComponent,
+    VideoPlayerComponent,
   ],
   template: `
     <ui-card class="h-full">
@@ -588,8 +710,12 @@ import {
             </ui-input-group>
           }
 
-          @case ('input-otp') {
+          @case ('otp-input') {
             <ui-input-otp [(value)]="otp" [length]="6" />
+          }
+
+          @case ('input-otp') {
+            <ui-input-otp [(value)]="otp" [length]="6" [separator]="true" />
           }
 
           @case ('item') {
@@ -697,6 +823,13 @@ import {
               <label class="flex items-center gap-2 text-sm">
                 <ui-radio-group-item value="team" /> Team
               </label>
+            </div>
+          }
+
+          @case ('star-rating') {
+            <div class="flex items-center gap-3">
+              <ui-rating [(value)]="rating" />
+              <span class="text-xs text-muted-foreground">{{ rating() }} / 5</span>
             </div>
           }
 
@@ -876,6 +1009,13 @@ import {
             </div>
           }
 
+          @case ('resizable-panels') {
+            <ui-resizable class="h-32">
+              <div slot="start" class="flex h-full items-center justify-center p-3 text-xs text-muted-foreground">Panel A</div>
+              <div slot="end" class="flex h-full items-center justify-center p-3 text-xs text-muted-foreground">Panel B</div>
+            </ui-resizable>
+          }
+
           @case ('resizable') {
             <ui-resizable class="h-32">
               <div slot="start" class="flex h-full items-center justify-center p-3 text-xs text-muted-foreground">Left Panel</div>
@@ -980,6 +1120,216 @@ import {
               <button uiSuggestion suggestion="Explain code" (select)="toast.show($event)">Explain code</button>
             </ui-suggestions>
           }
+
+          @case ('animated-beam') {
+            <ui-animated-beam>
+              <span slot="from">AI</span>
+              <span slot="to">UI</span>
+            </ui-animated-beam>
+          }
+
+          @case ('attachment') {
+            <ui-attachment name="specification.pdf" size="1.2 MB" (remove)="toast.show('Removed attachment')" />
+          }
+
+          @case ('attachments') {
+            <ui-attachments>
+              <ui-attachment name="design-tokens.json" size="14 KB" (remove)="toast.show('Removed attachment')" />
+              <ui-attachment name="schema.ts" size="3.2 KB" (remove)="toast.show('Removed attachment')" />
+            </ui-attachments>
+          }
+
+          @case ('autocomplete') {
+            <ui-autocomplete [suggestions]="['Angular', 'Tailwind CSS', 'TypeScript', 'RxJS']" [(value)]="autoVal" />
+          }
+
+          @case ('chart') {
+            <ui-chart [data]="chartData" />
+          }
+
+          @case ('comparison') {
+            <ui-comparison>
+              <div slot="before" class="flex size-full items-center justify-center bg-muted text-xs font-medium">Before</div>
+              <div slot="after" class="flex size-full items-center justify-center bg-primary/15 text-xs font-medium">After</div>
+            </ui-comparison>
+          }
+
+          @case ('confetti-cannon') {
+            <ui-confetti-cannon>Celebrate 🎉</ui-confetti-cannon>
+          }
+
+          @case ('conversation') {
+            <ui-conversation>
+              <ui-message from="user">Show me Angular 18 signals.</ui-message>
+              <ui-message from="assistant">Signals provide fine-grained reactivity without manual subscriptions.</ui-message>
+            </ui-conversation>
+          }
+
+          @case ('direction') {
+            <div uiDirection dir="rtl" class="rounded-lg border p-3 text-sm">
+              Right-to-left (RTL) direction container
+            </div>
+          }
+
+          @case ('form') {
+            <ui-form-item>
+              <label uiFormLabel>Email</label>
+              <input uiInput type="email" placeholder="you@example.com" />
+              <p uiFormDescription>We will never share your email.</p>
+              <p uiFormMessage>Required field example.</p>
+            </ui-form-item>
+          }
+
+          @case ('image-cropper') {
+            <ui-image-cropper />
+          }
+
+          @case ('image-popup') {
+            <ui-image-popup alt="Design System Preview">
+              <div class="flex h-20 w-36 items-center justify-center bg-muted text-xs">Click to zoom</div>
+            </ui-image-popup>
+          }
+
+          @case ('kanban') {
+            <app-kanban-demo />
+          }
+
+          @case ('marker') {
+            <div class="relative h-24 w-full rounded-lg border bg-muted/30">
+              <ui-marker [x]="50" [y]="50" label="Pinned Location" />
+            </div>
+          }
+
+          @case ('map') {
+            <ui-map>
+              <ui-marker [x]="35" [y]="45" label="HQ" />
+              <ui-marker [x]="70" [y]="60" label="Hub" />
+            </ui-map>
+          }
+
+          @case ('mask-input') {
+            <ui-mask-input mask="(###) ###-####" [(value)]="maskedPhone" />
+          }
+
+          @case ('masonry') {
+            <div uiMasonry [columns]="3">
+              <div class="rounded-lg border bg-muted/40 p-3 text-xs">Tile 1</div>
+              <div class="rounded-lg border bg-muted/40 p-3 py-6 text-xs">Tile 2 (tall)</div>
+              <div class="rounded-lg border bg-muted/40 p-3 text-xs">Tile 3</div>
+              <div class="rounded-lg border bg-muted/40 p-3 py-5 text-xs">Tile 4</div>
+            </div>
+          }
+
+          @case ('mention') {
+            <ui-mention [(value)]="mentionVal" />
+          }
+
+          @case ('message-scroller') {
+            <ui-message-scroller class="rounded-lg border">
+              <ui-message from="user">First message</ui-message>
+              <ui-message from="assistant">Second message</ui-message>
+              <ui-message from="user">Third message</ui-message>
+            </ui-message-scroller>
+          }
+
+          @case ('navigation-menu') {
+            <ui-navigation-menu [items]="navItems" />
+          }
+
+          @case ('qr-code') {
+            <ui-qr-code value="https://angular.dev" [size]="112" />
+          }
+
+          @case ('questionnaire') {
+            <ui-questionnaire [questions]="surveyQuestions" (completed)="toast.show('Survey submitted')" />
+          }
+
+          @case ('repeater') {
+            <ui-repeater [(items)]="repeaterItems" addLabel="Add tag" />
+          }
+
+          @case ('rich-text-editor') {
+            <ui-rich-text-editor [(value)]="richTextVal" />
+          }
+
+          @case ('ripple') {
+            <ui-ripple class="rounded-lg border bg-muted/40 px-4 py-3 text-xs font-medium">
+              Click anywhere for ripple
+            </ui-ripple>
+          }
+
+          @case ('scroll-shadow') {
+            <ui-scroll-shadow class="h-28 rounded-lg border p-3 text-xs space-y-2">
+              @for (n of [1, 2, 3, 4, 5, 6]; track n) {
+                <div class="border-b pb-1">Scrollable shadow line #{{ n }}</div>
+              }
+            </ui-scroll-shadow>
+          }
+
+          @case ('sidebar') {
+            <div class="flex h-40 overflow-hidden rounded-lg border">
+              <ui-sidebar class="w-44">
+                <ui-sidebar-header class="text-xs font-semibold">Workspace</ui-sidebar-header>
+                <ui-sidebar-content>
+                  <button uiSidebarMenuButton [active]="true">Overview</button>
+                  <button uiSidebarMenuButton>Components</button>
+                </ui-sidebar-content>
+              </ui-sidebar>
+              <div class="flex flex-1 items-center justify-center text-xs text-muted-foreground">Main View</div>
+            </div>
+          }
+
+          @case ('sortable') {
+            <ui-sortable [(items)]="sortableItems" />
+          }
+
+          @case ('streaming-code') {
+            <div class="flex flex-col gap-3">
+              <ui-streaming-code
+                #streamCodeRef
+                [code]="streamingCodeSample"
+                filename="lib/utils.ts"
+                language="typescript"
+              />
+              <button uiButton variant="outline" size="sm" class="self-start" (click)="streamCodeRef.replay()">
+                Replay
+              </button>
+            </div>
+          }
+
+          @case ('streaming-response') {
+            <div class="flex flex-col gap-3">
+              <ui-streaming-response
+                #streamRespRef
+                [text]="streamingResponseSample"
+                [sources]="streamingSources"
+                (retry)="streamRespRef.replay()"
+              />
+              <button uiButton variant="outline" size="sm" class="self-start" (click)="streamRespRef.replay()">
+                Replay
+              </button>
+            </div>
+          }
+
+          @case ('tilt') {
+            <ui-tilt>
+              <div class="rounded-xl border bg-card p-4 text-xs font-medium shadow-xs">
+                Hover to tilt in 3D
+              </div>
+            </ui-tilt>
+          }
+
+          @case ('tour') {
+            <ui-tour [steps]="tourSteps" />
+          }
+
+          @case ('trace') {
+            <ui-trace [spans]="traceSpans" />
+          }
+
+          @case ('video-player') {
+            <ui-video-player />
+          }
         }
       </ui-card-content>
     </ui-card>
@@ -997,6 +1347,58 @@ export class ComponentPreviewComponent {
   readonly pickedColor = signal('#3b82f6');
   readonly rangeSliderVal = signal<[number, number]>([20, 80]);
   readonly pickedTime = signal('09:30');
+  readonly autoVal = signal('');
+  readonly maskedPhone = signal('');
+  readonly mentionVal = signal('');
+  readonly richTextVal = signal('Select text and use toolbar formatting.');
+  readonly repeaterItems = signal(['Angular', 'Signals']);
+  readonly sortableItems = signal(['First priority', 'Second priority', 'Third priority']);
+
+  readonly chartData = [
+    { label: 'Mon', value: 42 },
+    { label: 'Tue', value: 68 },
+    { label: 'Wed', value: 54 },
+    { label: 'Thu', value: 89 },
+    { label: 'Fri', value: 73 },
+  ];
+
+  readonly kanbanCols = [
+    { id: 'todo', title: 'Backlog', color: '#6b7280' },
+    { id: 'doing', title: 'In Progress', color: '#3b82f6' },
+    { id: 'done', title: 'Done', color: '#22c55e' },
+  ];
+  readonly kanbanCards = signal([
+    { id: '1', title: 'Design token audit', column: 'doing', tag: 'Design', assignee: 'AD' },
+    { id: '2', title: 'Drag & drop board', column: 'todo', tag: 'UI', assignee: 'MK' },
+    { id: '3', title: 'Unit test suite', column: 'done', tag: 'QA', assignee: 'EL' },
+  ]);
+
+  readonly navItems = [
+    {
+      label: 'Components',
+      children: [
+        { label: 'Core & Layout', description: 'Primitives & tokens' },
+        { label: 'Forms', description: 'CVA & inputs' },
+      ],
+    },
+    { label: 'Docs', href: '#' },
+  ];
+
+  readonly surveyQuestions = [
+    { id: 'q1', prompt: 'Preferred styling?', options: ['Tailwind v4', 'CSS Modules'] },
+    { id: 'q2', prompt: 'Preferred framework?', options: ['Angular 18', 'React'] },
+  ];
+
+  readonly tourSteps = [
+    { title: 'Welcome', description: 'Browse all ported UI components.' },
+    { title: 'Customize', description: 'Toggle dark mode in the header.' },
+  ];
+
+  readonly traceSpans = [
+    { id: '1', name: 'POST /api/chat', durationMs: 240, status: 'ok' as const, depth: 0 },
+    { id: '2', name: 'llm.generate', durationMs: 185, status: 'ok' as const, depth: 1 },
+    { id: '3', name: 'db.save', durationMs: 28, status: 'ok' as const, depth: 1 },
+  ];
   readonly collapsibleOpen = signal(false);
   readonly checkedVal = signal(true);
   readonly switchVal = signal(true);
@@ -1017,6 +1419,20 @@ export class ComponentPreviewComponent {
   readonly selectedFramework = signal<string | null>('angular');
 
   readonly sampleCode = "import { ButtonDirective } from '@/components/ui';";
+  readonly streamingCodeSample = [
+    'import { clsx, type ClassValue } from "clsx";',
+    'import { twMerge } from "tailwind-merge";',
+    '',
+    'export function cn(...inputs: ClassValue[]) {',
+    '  return twMerge(clsx(inputs));',
+    '}',
+  ].join('\n');
+  readonly streamingResponseSample =
+    'A good onboarding email has one job: get the new user to their first small win. Lead with the single action that matters and keep everything else for later.\n\nShort subject lines that name the outcome tend to be opened more than generic welcomes.';
+  readonly streamingSources = [
+    { title: 'Angular Signals Guide', url: 'https://angular.dev/guide/signals' },
+    { title: 'Tailwind CSS v4 Docs', url: 'https://tailwindcss.com/docs' },
+  ];
 
   readonly frameworks = [
     { value: 'angular', label: 'Angular 18' },

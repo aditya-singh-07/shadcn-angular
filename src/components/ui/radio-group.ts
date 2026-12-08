@@ -86,7 +86,7 @@ export class RadioGroupDirective implements ControlValueAccessor {
           data-slot="radio-group-indicator"
           class="flex size-4 items-center justify-center"
         >
-          <span class="size-2 rounded-full bg-primary-foreground"></span>
+          <span class="size-2 rounded-full bg-primary-foreground animate-in zoom-in-75 fade-in-0 duration-100"></span>
         </span>
       }
     </button>

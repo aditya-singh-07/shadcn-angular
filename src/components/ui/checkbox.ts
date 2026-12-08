@@ -40,7 +40,7 @@ import { cn } from '@/lib/utils';
           stroke-width="2.5"
           stroke-linecap="round"
           stroke-linejoin="round"
-          class="size-3.5"
+          class="size-3.5 animate-in zoom-in-75 fade-in-0 duration-100"
         >
           <path d="M5 12h14" />
         </svg>
@@ -53,7 +53,7 @@ import { cn } from '@/lib/utils';
           stroke-width="2.5"
           stroke-linecap="round"
           stroke-linejoin="round"
-          class="size-3.5"
+          class="size-3.5 animate-in zoom-in-75 fade-in-0 duration-100"
         >
           <path d="M20 6 9 17l-5-5" />
         </svg>

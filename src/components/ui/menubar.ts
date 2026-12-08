@@ -54,7 +54,7 @@ export class MenubarMenuComponent {
   host: {
     'data-slot': 'menubar-trigger',
     '[attr.aria-haspopup]': '"menu"',
-    '[attr.aria-expanded]': 'menu.open()',
+    '[attr.aria-expanded]': 'menu?.open() ?? false',
     '[class]': 'computedClass()',
     '(click)': 'onClick()',
   },

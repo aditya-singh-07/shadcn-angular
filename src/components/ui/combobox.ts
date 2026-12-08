@@ -51,7 +51,7 @@ export interface ComboboxOption<T = string> {
 
     <ng-template #comboTpl>
       <div
-        class="z-50 overflow-hidden rounded-xl bg-popover text-popover-foreground shadow-md ring-1 ring-foreground/10 animate-in fade-in-0 zoom-in-95 duration-100"
+        class="z-50 overflow-hidden rounded-lg bg-popover text-popover-foreground shadow-md ring-1 ring-foreground/10 animate-in fade-in-0 zoom-in-95 duration-100"
         [style.width.px]="triggerWidth()"
       >
         <div class="flex items-center border-b px-2.5">

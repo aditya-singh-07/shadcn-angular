@@ -1,82 +1,61 @@
 import { Component, computed, input } from '@angular/core';
 import { cn } from '@/lib/utils';
 
-export type TraceStatus = 'running' | 'error' | 'pending';
+export interface TraceSpan {
+  id: string;
+  name: string;
+  durationMs: number;
+  status?: 'ok' | 'error';
+  depth?: number;
+}
 
-/** Container for a chain of trace lines (agent/step timelines). */
 @Component({
   selector: 'ui-trace',
   standalone: true,
-  template: `<div data-slot="trace" [class]="computedClass()"><ng-content /></div>`,
-  host: { class: 'contents' },
+  template: `
+    <div data-slot="trace" [class]="computedClass()">
+      @for (span of spans(); track span.id) {
+        <div
+          class="flex items-center gap-3 rounded-lg px-2.5 py-1.5 text-xs hover:bg-muted/50"
+          [style.padding-left.px]="10 + (span.depth || 0) * 16"
+        >
+          <span
+            [class]="
+              'size-2 shrink-0 rounded-full ' +
+              (span.status === 'error' ? 'bg-destructive' : 'bg-success')
+            "
+          ></span>
+          <span class="flex-1 truncate font-mono">{{ span.name }}</span>
+          <div class="h-1.5 w-20 overflow-hidden rounded-full bg-muted">
+            <div
+              class="h-full rounded-full bg-primary"
+              [style.width.%]="barWidth(span.durationMs)"
+            ></div>
+          </div>
+          <span class="w-12 text-right font-mono text-muted-foreground tabular-nums">
+            {{ span.durationMs }}ms
+          </span>
+        </div>
+      }
+    </div>
+  `,
+  host: {
+    class: 'block w-full',
+  },
 })
 export class TraceComponent {
+  readonly spans = input<TraceSpan[]>([]);
   readonly class = input<string>('');
-  protected readonly computedClass = computed(() =>
-    cn(
-      'flex w-full min-w-0 flex-col gap-2 *:has-[>[data-slot=trace-line]]:flex *:has-[>[data-slot=trace-line]]:w-fit *:has-[>[data-slot=trace-line]]:max-w-full *:has-[>[data-slot=trace-line]]:min-w-0 *:has-[>[data-slot=trace-line]]:rounded-md *:has-[>[data-slot=trace-line]]:text-left *:has-[>[data-slot=trace-line]]:outline-none',
-      this.class(),
-    ),
-  );
-}
 
-/** A single trace line with an optional status. */
-@Component({
-  selector: 'ui-trace-line',
-  standalone: true,
-  template: `<span data-slot="trace-line" [attr.data-status]="status()" [class]="computedClass()"><ng-content /></span>`,
-  host: { class: 'contents' },
-})
-export class TraceLineComponent {
-  readonly status = input<TraceStatus | undefined>(undefined);
-  readonly class = input<string>('');
-  protected readonly computedClass = computed(() =>
-    cn(
-      'flex w-fit max-w-full min-w-0 items-center gap-2 text-sm text-muted-foreground transition-colors data-[status=error]:text-destructive data-[status=pending]:opacity-60',
-      this.class(),
-    ),
+  private readonly maxMs = computed(() =>
+    Math.max(1, ...this.spans().map((s) => s.durationMs))
   );
-}
 
-/** Icon slot for a trace line. */
-@Component({
-  selector: 'ui-trace-icon',
-  standalone: true,
-  template: `<span data-slot="trace-icon" aria-hidden="true" [class]="computedClass()"><ng-content /></span>`,
-  host: { class: 'contents' },
-})
-export class TraceIconComponent {
-  readonly class = input<string>('');
   protected readonly computedClass = computed(() =>
-    cn(
-      "flex size-4 shrink-0 items-center justify-center [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
-      this.class(),
-    ),
+    cn('flex w-full flex-col gap-0.5 rounded-xl border bg-card p-2 text-card-foreground', this.class())
   );
-}
 
-/** Truncated title for a trace line. */
-@Component({
-  selector: 'ui-trace-title',
-  standalone: true,
-  template: `<span data-slot="trace-title" [class]="computedClass()"><ng-content /></span>`,
-  host: { class: 'contents' },
-})
-export class TraceTitleComponent {
-  readonly class = input<string>('');
-  protected readonly computedClass = computed(() => cn('min-w-0 truncate', this.class()));
-}
-
-/** Right-aligned description (often a duration) for a trace line. */
-@Component({
-  selector: 'ui-trace-description',
-  standalone: true,
-  template: `<span data-slot="trace-description" [class]="computedClass()"><ng-content /></span>`,
-  host: { class: 'contents' },
-})
-export class TraceDescriptionComponent {
-  readonly class = input<string>('');
-  protected readonly computedClass = computed(() =>
-    cn('shrink-0 text-muted-foreground/70 tabular-nums', this.class()),
-  );
+  barWidth(ms: number): number {
+    return Math.max(8, Math.round((ms / this.maxMs()) * 100));
+  }
 }

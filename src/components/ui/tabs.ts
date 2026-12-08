@@ -111,7 +111,9 @@ export class TabsTriggerComponent {
   standalone: true,
   template: `
     @if (isActive()) {
-      <ng-content />
+      <div class="animate-in fade-in-0 duration-150">
+        <ng-content />
+      </div>
     }
   `,
   host: {

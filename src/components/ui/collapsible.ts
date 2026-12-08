@@ -50,6 +50,9 @@ export class CollapsibleContentDirective {
   readonly class = input<string>('');
 
   protected readonly computedClass = computed(() =>
-    cn('block overflow-hidden', this.class())
+    cn(
+      'block overflow-hidden data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:slide-in-from-top-1 duration-150',
+      this.class()
+    )
   );
 }

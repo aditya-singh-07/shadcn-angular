@@ -18,8 +18,8 @@ export type ShineBorderVariant = 'sweep' | 'beam' | 'aurora' | 'dashed';
       <div
         aria-hidden="true"
         data-slot="shine-border"
-        class="pointer-events-none absolute inset-0 rounded-[inherit] [mask:linear-gradient(#fff_0_0)_content-box,linear-gradient(#fff_0_0)] [mask-composite:exclude]"
-        [style]="borderStyle()"
+        class="pointer-events-none absolute inset-0 rounded-[inherit]"
+        [style]="maskStyle()"
       ></div>
       <div class="relative z-10">
         <ng-content />
@@ -90,4 +90,12 @@ export class ShineBorderComponent {
 
     return styles;
   });
+
+  protected readonly maskStyle = computed<Record<string, string>>(() => ({
+    ...this.borderStyle(),
+    mask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
+    '-webkit-mask': 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
+    'mask-composite': 'exclude',
+    '-webkit-mask-composite': 'xor',
+  }));
 }

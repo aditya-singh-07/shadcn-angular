@@ -1,18 +1,13 @@
-import { Component, computed, input } from '@angular/core';
-import { cn } from '@/lib/utils';
+import { Directive, input } from '@angular/core';
 
-/**
- * Direction provider — sets `dir` on a wrapping element so descendants adopt
- * the writing direction (LTR/RTL). Mirrors the source `DirectionProvider`.
- */
-@Component({
-  selector: 'ui-direction',
+@Directive({
+  selector: 'ui-direction, [uiDirection]',
   standalone: true,
-  template: `<div [attr.dir]="direction()" [class]="computedClass()"><ng-content /></div>`,
-  host: { class: 'contents' },
+  host: {
+    'data-slot': 'direction',
+    '[attr.dir]': 'dir()',
+  },
 })
-export class DirectionComponent {
-  readonly direction = input<'ltr' | 'rtl'>('ltr');
-  readonly class = input<string>('');
-  protected readonly computedClass = computed(() => cn(this.class()));
+export class DirectionDirective {
+  readonly dir = input<'ltr' | 'rtl'>('ltr');
 }

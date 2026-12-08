@@ -18,6 +18,10 @@ import { cn } from '@/lib/utils';
       <div class="flex items-center gap-0.5 font-mono text-sm tabular-nums">
         <button
           type="button"
+          role="spinbutton"
+          [attr.aria-valuenow]="+displayHour()"
+          [attr.aria-valuemin]="hourCycle() === 24 ? 0 : 1"
+          [attr.aria-valuemax]="hourCycle() === 24 ? 23 : 12"
           [disabled]="isDisabled()"
           (keydown)="onSegmentKey($event, 'hour')"
           (click)="stepHour(1)"
@@ -29,6 +33,10 @@ import { cn } from '@/lib/utils';
         <span class="text-muted-foreground">:</span>
         <button
           type="button"
+          role="spinbutton"
+          [attr.aria-valuenow]="+displayMinute()"
+          aria-valuemin="0"
+          aria-valuemax="59"
           [disabled]="isDisabled()"
           (keydown)="onSegmentKey($event, 'minute')"
           (click)="stepMinute(5)"

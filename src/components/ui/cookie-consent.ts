@@ -109,7 +109,7 @@ export class CookieConsentComponent {
 
   protected readonly computedClass = computed(() =>
     cn(
-      'w-full max-w-sm rounded-xl border bg-popover p-4 text-popover-foreground shadow-lg',
+      'w-full max-w-sm rounded-xl border bg-popover p-4 text-popover-foreground shadow-lg animate-in fade-in-0 slide-in-from-bottom-3 duration-200',
       this.class()
     )
   );

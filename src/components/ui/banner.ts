@@ -3,7 +3,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
 export const bannerVariants = cva(
-  'group/banner flex w-full items-center justify-between gap-3 px-4 py-2.5 text-sm',
+  'group/banner flex w-full items-center justify-between gap-3 px-4 py-2.5 text-sm animate-in fade-in-0 slide-in-from-top-1 duration-200',
   {
     variants: {
       variant: {

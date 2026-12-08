@@ -129,11 +129,18 @@ export class AccordionTriggerComponent {
   selector: 'ui-accordion-content',
   standalone: true,
   template: `
-    @if (item.isOpen()) {
-      <div class="pt-0 pb-2.5 text-sm [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground [&_p:not(:last-child)]:mb-4">
-        <ng-content />
+    <div
+      [class]="
+        'grid transition-[grid-template-rows,opacity] duration-200 ease-out ' +
+        (item.isOpen() ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0')
+      "
+    >
+      <div class="overflow-hidden">
+        <div class="pt-0 pb-2.5 text-sm [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground [&_p:not(:last-child)]:mb-4">
+          <ng-content />
+        </div>
       </div>
-    }
+    </div>
   `,
   host: {
     'data-slot': 'accordion-content',

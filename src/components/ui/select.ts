@@ -42,6 +42,7 @@ export interface SelectOption<T = string> {
       role="combobox"
       data-slot="select-trigger"
       [attr.aria-expanded]="open()"
+      [attr.data-size]="size()"
       [disabled]="isDisabled()"
       [class]="triggerClass()"
       (click)="toggle()"
@@ -66,7 +67,7 @@ export interface SelectOption<T = string> {
       <div
         role="listbox"
         data-slot="select-content"
-        class="z-50 min-w-[var(--select-width,12rem)] overflow-y-auto max-h-60 rounded-xl bg-popover p-1 text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-none animate-in fade-in-0 zoom-in-95 duration-100"
+        class="z-50 min-w-[var(--select-width,12rem)] overflow-y-auto max-h-60 rounded-lg bg-popover p-1 text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-none animate-in fade-in-0 zoom-in-95 duration-100"
         [style.width.px]="triggerWidth()"
       >
         @for (opt of options(); track opt.value) {
@@ -112,6 +113,7 @@ export class SelectComponent<T = string> implements ControlValueAccessor, OnDest
   readonly options = input<SelectOption<T>[]>([]);
   readonly value = model<T | null>(null);
   readonly placeholder = input<string>('Select an option...');
+  readonly size = input<'default' | 'sm'>('default');
   readonly disabled = input<boolean>(false);
   readonly class = input<string>('');
 
@@ -129,7 +131,7 @@ export class SelectComponent<T = string> implements ControlValueAccessor, OnDest
 
   protected readonly triggerClass = computed(() =>
     cn(
-      'flex h-8 w-full items-center justify-between gap-2 rounded-lg border border-input bg-transparent px-2.5 py-1 text-sm transition-colors outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-input/30 dark:hover:bg-input/50 cursor-pointer',
+      'flex w-full items-center justify-between gap-1.5 rounded-lg border border-input bg-transparent py-2 pr-2 pl-2.5 text-sm whitespace-nowrap transition-colors outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 data-[size=default]:h-8 data-[size=sm]:h-7 data-[size=sm]:rounded-[min(var(--radius-md),10px)] dark:bg-input/30 dark:hover:bg-input/50 cursor-pointer',
       this.class()
     )
   );
