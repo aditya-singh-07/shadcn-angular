@@ -10,6 +10,7 @@ Legend: 🆕 ported this pass · ✅ faithful · 🟡 close · 🟠 partial · �
 |---|---|---:|---:|
 | `direction` | 🆕 ported (this pass) | 6 | 18 |
 | `scroll-area` | 🆕 ported (this pass) | 54 | 43 |
+| `suggestion` | 🆕 ported (this pass) | 57 | 45 |
 | `native-select` | 🆕 ported (this pass) | 60 | 88 |
 | `marker` | 🆕 ported (this pass) | 70 | 64 |
 | `shimmer` | 🆕 ported (this pass) | 77 | 55 |
@@ -20,6 +21,8 @@ Legend: 🆕 ported this pass · ✅ faithful · 🟡 close · 🟠 partial · �
 | `tilt` | 🆕 ported (this pass) | 114 | 73 |
 | `toggle-group` | 🆕 ported (this pass) | 130 | 101 |
 | `bubble` | 🆕 ported (this pass) | 132 | 133 |
+| `shine-border` | 🆕 ported (this pass) | 136 | 93 |
+| `input-group` | 🆕 ported (this pass) | 158 | 131 |
 | `trace` | 🆕 ported (this pass) | 164 | 82 |
 | `animated-beam` | 🆕 ported (this pass) | 188 | 162 |
 | `command` | 🆕 ported (this pass) | 196 | 194 |
@@ -33,6 +36,7 @@ Legend: 🆕 ported this pass · ✅ faithful · 🟡 close · 🟠 partial · �
 | `banner` | 🆕 ported (this pass) | 244 | 118 |
 | `context-menu` | 🆕 ported (this pass) | 270 | 238 |
 | `drawer` | 🆕 ported (this pass) | 275 | 162 |
+| `menubar` | 🆕 ported (this pass) | 280 | 163 |
 | `social-button` | 🆕 ported (this pass) | 281 | 162 |
 | `combobox` | 🆕 ported (this pass) | 297 | 298 |
 | `marquee` | 🆕 ported (this pass) | 306 | 140 |
@@ -41,18 +45,14 @@ Legend: 🆕 ported this pass · ✅ faithful · 🟡 close · 🟠 partial · �
 | `clipboard` | 🆕 ported (this pass) | 359 | 146 |
 | `indicator` | 🆕 ported (this pass) | 387 | 202 |
 | `counter` | 🆕 ported (this pass) | 398 | 139 |
+| `stepper` | 🆕 ported (this pass) | 514 | 97 |
+| `prompt-input` | 🆕 ported (this pass) | 1463 | 172 |
 | `code-block` | 🆕 ported (this pass) | 2254 | 177 |
-| `prompt-input` | 🔴 stub | 1463 | 64 |
-| `data-grid` | 🔴 stub | 2535 | 146 |
-| `suggestion` | 🟠 partial | 57 | 41 |
-| `shine-border` | 🟠 partial | 136 | 93 |
+| `data-grid` | 🆕 ported (this pass) | 2535 | 202 |
 | `tree` | 🟠 partial | 142 | 84 |
-| `input-group` | 🟠 partial | 158 | 78 |
-| `menubar` | 🟠 partial | 280 | 42 |
 | `range-slider` | 🟠 partial | 321 | 119 |
 | `date-picker` | 🟠 partial | 488 | 158 |
 | `cookie-consent` | 🟠 partial | 499 | 136 |
-| `stepper` | 🟠 partial | 514 | 93 |
 | `time-picker` | 🟠 partial | 519 | 149 |
 | `badge` | 🟡 close | 58 | 46 |
 | `button` | 🟡 close | 67 | 60 |
