@@ -1,5 +1,6 @@
 import { Component, Directive, computed, input, output } from '@angular/core';
 import { cn } from '@/lib/utils';
+import { buttonVariants, type ButtonVariants } from './button';
 
 @Directive({
   selector: 'ui-suggestions, [uiSuggestions]',
@@ -29,13 +30,16 @@ export class SuggestionsDirective {
 })
 export class SuggestionComponent {
   readonly suggestion = input<string>('');
+  readonly variant = input<ButtonVariants['variant']>('outline');
+  readonly size = input<ButtonVariants['size']>('sm');
   readonly class = input<string>('');
   readonly select = output<string>();
 
   protected readonly computedClass = computed(() =>
     cn(
-      'inline-flex h-7 shrink-0 items-center gap-1 rounded-full border border-border bg-background px-4 text-xs font-medium text-foreground transition-colors hover:bg-muted focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 outline-none dark:border-input dark:bg-input/30 dark:hover:bg-input/50 cursor-pointer',
-      this.class()
-    )
+      buttonVariants({ variant: this.variant(), size: this.size() }),
+      'shrink-0 cursor-pointer rounded-full px-4',
+      this.class(),
+    ),
   );
 }
