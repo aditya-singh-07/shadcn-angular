@@ -100,3 +100,188 @@ export class CarouselComponent {
     }
   }
 }
+
+/* ---- Composable carousel family (mirrors source `carousel`, scroll-snap based) ---- */
+
+import {
+  Directive,
+  ElementRef,
+  InjectionToken,
+  ViewChild,
+  afterNextRender,
+  forwardRef,
+  inject,
+  signal,
+} from '@angular/core';
+
+interface CarouselCtx {
+  orientation: () => 'horizontal' | 'vertical';
+  scrollPrev: () => void;
+  scrollNext: () => void;
+  register: (viewport: HTMLElement) => void;
+}
+
+export const CAROUSEL_CTX = new InjectionToken<CarouselCtx>('CAROUSEL_CTX');
+
+@Component({
+  selector: 'ui-carousel-root',
+  standalone: true,
+  template: `<div
+    role="region"
+    aria-roledescription="carousel"
+    data-slot="carousel"
+    [class]="computedClass()"
+    (keydown)="onKeydown($event)"
+  ><ng-content /></div>`,
+  providers: [
+    {
+      provide: CAROUSEL_CTX,
+      useFactory: (self: CarouselRootComponent): CarouselCtx => ({
+        orientation: () => self.orientation(),
+        scrollPrev: () => self.scrollPrev(),
+        scrollNext: () => self.scrollNext(),
+        register: (el: HTMLElement) => self.setViewport(el),
+      }),
+      deps: [forwardRef(() => CarouselRootComponent)],
+    },
+  ],
+  host: { class: 'contents' },
+})
+export class CarouselRootComponent {
+  readonly orientation = input<'horizontal' | 'vertical'>('horizontal');
+  readonly class = input<string>('');
+  protected viewport: HTMLElement | null = null;
+  protected readonly canPrev = signal(false);
+  protected readonly canNext = signal(false);
+
+  protected readonly computedClass = computed(() => cn('relative', this.class()));
+
+  setViewport(el: HTMLElement): void {
+    this.viewport = el;
+    el.addEventListener('scroll', () => this.sync(), { passive: true });
+    afterNextRender(() => this.sync());
+  }
+
+  private sync(): void {
+    if (!this.viewport) return;
+    const v = this.viewport;
+    if (this.orientation() === 'horizontal') {
+      this.canPrev.set(v.scrollLeft > 1);
+      this.canNext.set(v.scrollLeft + v.clientWidth < v.scrollWidth - 1);
+    } else {
+      this.canPrev.set(v.scrollTop > 1);
+      this.canNext.set(v.scrollTop + v.clientHeight < v.scrollHeight - 1);
+    }
+  }
+
+  scrollPrev(): void {
+    if (!this.viewport) return;
+    const dx = this.orientation() === 'horizontal' ? -this.viewport.clientWidth : 0;
+    const dy = this.orientation() === 'vertical' ? -this.viewport.clientHeight : 0;
+    this.viewport.scrollBy({ left: dx, top: dy, behavior: 'smooth' });
+  }
+
+  scrollNext(): void {
+    if (!this.viewport) return;
+    const dx = this.orientation() === 'horizontal' ? this.viewport.clientWidth : 0;
+    const dy = this.orientation() === 'vertical' ? this.viewport.clientHeight : 0;
+    this.viewport.scrollBy({ left: dx, top: dy, behavior: 'smooth' });
+  }
+
+  onKeydown(e: KeyboardEvent): void {
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      this.scrollPrev();
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      this.scrollNext();
+    }
+  }
+}
+
+@Component({
+  selector: 'ui-carousel-content',
+  standalone: true,
+  template: `<div #vp class="overflow-hidden" data-slot="carousel-content"><div [class]="trackClass()"><ng-content /></div></div>`,
+  host: { class: 'contents' },
+})
+export class CarouselContentComponent {
+  @ViewChild('vp', { static: true }) vp!: ElementRef<HTMLElement>;
+  protected readonly ctx = inject(CAROUSEL_CTX, { optional: true });
+  readonly class = input<string>('');
+
+  constructor() {
+    afterNextRender(() => {
+      if (this.ctx) {
+        this.vp.nativeElement.classList.add('overflow-visible');
+        this.ctx.register(this.vp.nativeElement);
+      }
+    });
+  }
+
+  protected readonly trackClass = computed(() => {
+    const vertical = this.ctx?.orientation() === 'vertical';
+    return cn(
+      'flex snap-x snap-mandatory overflow-x-auto scroll-smooth',
+      vertical ? 'flex-col -mt-4 snap-y' : '-ml-4',
+      this.class(),
+    );
+  });
+}
+
+@Directive({
+  selector: 'ui-carousel-item, [uiCarouselItem]',
+  standalone: true,
+  host: {
+    role: 'group',
+    'aria-roledescription': 'slide',
+    'data-slot': 'carousel-item',
+    '[class]': 'computedClass()',
+  },
+})
+export class CarouselItemDirective {
+  private readonly ctx = inject(CAROUSEL_CTX, { optional: true });
+  readonly class = input<string>('');
+  protected readonly computedClass = computed(() => {
+    const vertical = this.ctx?.orientation() === 'vertical';
+    return cn('min-w-0 shrink-0 grow-0 basis-full snap-start', vertical ? 'pt-4' : 'pl-4', this.class());
+  });
+}
+
+@Component({
+  selector: 'ui-carousel-previous',
+  standalone: true,
+  template: `<button type="button" (click)="ctx?.scrollPrev()" aria-label="Previous slide" [class]="computedClass()"><ng-content /><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="size-4"><path d="m15 18-6-6 6-6"/></svg></button>`,
+  host: { class: 'contents' },
+})
+export class CarouselPreviousComponent {
+  protected readonly ctx = inject(CAROUSEL_CTX, { optional: true });
+  readonly class = input<string>('');
+  protected readonly computedClass = computed(() =>
+    cn(
+      'absolute top-1/2 left-2 inline-flex size-8 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-background/90 text-foreground shadow-sm transition-colors hover:bg-muted cursor-pointer',
+      this.class(),
+    ),
+  );
+}
+
+@Component({
+  selector: 'ui-carousel-next',
+  standalone: true,
+  template: `<button type="button" (click)="ctx?.scrollNext()" aria-label="Next slide" [class]="computedClass()"><ng-content /><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="size-4"><path d="m9 18 6-6-6-6"/></svg></button>`,
+  host: { class: 'contents' },
+})
+export class CarouselNextComponent {
+  protected readonly ctx = inject(CAROUSEL_CTX, { optional: true });
+  readonly class = input<string>('');
+  protected readonly computedClass = computed(() =>
+    cn(
+      'absolute top-1/2 right-2 inline-flex size-8 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-background/90 text-foreground shadow-sm transition-colors hover:bg-muted cursor-pointer',
+      this.class(),
+    ),
+  );
+}
+
+import { forwardRef as fwdRefCarousel } from '@angular/core';
+const forwardRefAlias = fwdRefCarousel;
+void forwardRefAlias;
