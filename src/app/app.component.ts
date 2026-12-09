@@ -1,10 +1,9 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
 import {
   BadgeDirective,
   ButtonDirective,
   IndicatorComponent,
   SheetComponent,
-  ToastService,
   ToasterComponent,
 } from '@/components/ui';
 import {
@@ -75,13 +74,6 @@ import { ThemePanelComponent } from './showcase/theme-panel.component';
             }
             <button
               uiButton
-              size="sm"
-              (click)="toast.show('shadcn-angular', { description: 'All ' + totalCount + ' components loaded.', variant: 'success' })"
-            >
-              Toast
-            </button>
-            <button
-              uiButton
               variant="outline"
               size="icon-sm"
               aria-label="Customize theme"
@@ -138,7 +130,6 @@ import { ThemePanelComponent } from './showcase/theme-panel.component';
   `,
 })
 export class AppComponent {
-  readonly toast = inject(ToastService);
   protected readonly totalCount = COMPONENT_CATALOG.length;
 
   readonly selectedId = signal<string>('all');
