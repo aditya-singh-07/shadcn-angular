@@ -1,4 +1,4 @@
-import { Component, Directive, computed, input, model, output } from '@angular/core';
+import { Component, Directive, computed, input, model, output, signal } from '@angular/core';
 import {
   CdkDragDrop,
   DragDropModule,
@@ -104,7 +104,7 @@ export class KanbanCardDirective {
       @for (col of columns(); track col.id; let colIdx = $index) {
         <div
           data-slot="kanban-board"
-          class="flex size-full min-h-40 flex-1 flex-col divide-y overflow-hidden rounded-md border bg-secondary text-xs shadow-sm"
+          [class]="'flex size-full min-h-40 flex-1 flex-col divide-y overflow-hidden rounded-md border bg-secondary text-xs shadow-sm ring-2 transition-all ' + (activeColumn() === col.id ? 'ring-primary' : 'ring-transparent')"
         >
           <div
             data-slot="kanban-header"
@@ -123,6 +123,7 @@ export class KanbanCardDirective {
             data-slot="kanban-cards"
             cdkDropList
             [cdkDropListData]="col.id"
+            (cdkDropListEntered)="activeColumn.set(col.id)"
             (cdkDropListDropped)="onDrop($event)"
             class="flex min-h-32 flex-1 flex-col gap-2 overflow-y-auto p-2"
           >
@@ -131,6 +132,8 @@ export class KanbanCardDirective {
                 data-slot="kanban-card"
                 cdkDrag
                 [cdkDragData]="card"
+                (cdkDragStarted)="activeColumn.set(col.id)"
+                (cdkDragEnded)="activeColumn.set(null)"
                 class="group cursor-grab rounded-xl bg-card p-3 text-card-foreground shadow-none ring-1 ring-foreground/10 transition-shadow hover:shadow-sm active:cursor-grabbing"
               >
                 <div class="flex items-start justify-between gap-2">
@@ -189,6 +192,7 @@ export class KanbanComponent {
   readonly cards = model<KanbanCard[]>([]);
   readonly class = input<string>('');
   readonly cardMoved = output<{ card: KanbanCard; toColumn: string }>();
+  protected readonly activeColumn = signal<string | null>(null);
 
   protected readonly computedClass = computed(() =>
     cn('grid w-full auto-cols-fr grid-flow-col gap-3 overflow-x-auto pb-1', this.class())
@@ -199,6 +203,7 @@ export class KanbanComponent {
   }
 
   onDrop(event: CdkDragDrop<string>): void {
+    this.activeColumn.set(null);
     const targetCol = event.container.data;
     const prevCol = event.previousContainer.data;
     const dragged = event.item.data as KanbanCard;

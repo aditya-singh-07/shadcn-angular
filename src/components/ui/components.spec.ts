@@ -404,22 +404,6 @@ describe('Ported UI Components', () => {
     const frame = img.parentElement as HTMLElement;
     const frameRect = frame.getBoundingClientRect();
     const imgRect = img.getBoundingClientRect();
-    const stage = frame.parentElement as HTMLElement;
-    console.log('IMAGE_POPUP_RECTS', {
-      triggerRect: { w: triggerRect.width, h: triggerRect.height },
-      paneClass: content.parentElement?.className,
-      paneRect: content.parentElement?.getBoundingClientRect().toJSON(),
-      contentComputed: {
-        position: getComputedStyle(content).position,
-        inset: getComputedStyle(content).inset,
-        width: getComputedStyle(content).width,
-        height: getComputedStyle(content).height,
-      },
-      contentRect: content.getBoundingClientRect().toJSON(),
-      stageRect: stage.getBoundingClientRect().toJSON(),
-      frameRect: { w: frameRect.width, h: frameRect.height },
-      imgRect: { w: imgRect.width, h: imgRect.height },
-    });
     expect(frameRect.width).toBeGreaterThan(100);
     expect(frameRect.height).toBeGreaterThan(100);
     expect(imgRect.width).toBeGreaterThan(100);

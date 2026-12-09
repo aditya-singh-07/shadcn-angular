@@ -317,10 +317,11 @@ function computeZoomPose(frame: HTMLElement, trigger: HTMLElement | undefined) {
     <ng-template #contentTpl>
       <div
         data-slot="image-popup-content"
+        style="position: fixed; inset: 0; width: 100%; height: 100%;"
         [class]="contentClass()"
       >
         <div
-          style="container-type: size"
+          style="container-type: size; width: 100%; height: 100%;"
           class="relative flex size-full items-center justify-center px-4 pt-16 pb-20 sm:px-20 sm:py-16"
           (click)="onOuterClick($event)"
         >
@@ -446,6 +447,7 @@ export class ImagePopupContentComponent implements OnDestroy {
     this.overlayRef = this.overlay.create({
       hasBackdrop: true,
       backdropClass: ['fixed', 'inset-0', 'bg-background/70', 'backdrop-blur-xl', 'animate-in', 'fade-in-0', 'duration-300'],
+      panelClass: ['!max-w-none', '!max-h-none'],
       width: '100vw',
       height: '100vh',
       positionStrategy: this.overlay.position().global().centerHorizontally().centerVertically(),
@@ -457,7 +459,8 @@ export class ImagePopupContentComponent implements OnDestroy {
       else if (ev.key === 'ArrowLeft') this.ctx.prev();
       else if (ev.key === 'ArrowRight') this.ctx.next();
     });
-    this.overlayRef.attach(new TemplatePortal(this.contentTpl, this.vcr));
+    const viewRef = this.overlayRef.attach(new TemplatePortal(this.contentTpl, this.vcr));
+    viewRef.detectChanges();
 
     requestAnimationFrame(() => {
       const frame = this.frameEl?.nativeElement;

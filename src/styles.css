@@ -557,8 +557,22 @@
   cursor: grabbing !important;
 }
 
+[data-slot="kanban-card"].cdk-drag-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  background-color: var(--card);
+  color: var(--card-foreground);
+  box-shadow: 0 0 0 2px var(--primary), 0 4px 12px -2px rgb(0 0 0 / 0.12);
+  opacity: 1;
+  cursor: grabbing !important;
+}
+
 .cdk-drag-placeholder {
   opacity: 0.3 !important;
+  pointer-events: none;
 }
 
 .cdk-drag-animating {
