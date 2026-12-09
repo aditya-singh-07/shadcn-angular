@@ -21,6 +21,9 @@ import {
   DividerComponent,
   DropdownMenuComponent,
   DropdownMenuItemDirective,
+  ImagePopupComponent,
+  ImagePopupContentComponent,
+  ImagePopupTriggerComponent,
   IndicatorComponent,
   InputOtpComponent,
   NumberInputComponent,
@@ -64,6 +67,9 @@ import {
     PopoverComponent,
     DropdownMenuComponent,
     DropdownMenuItemDirective,
+    ImagePopupComponent,
+    ImagePopupTriggerComponent,
+    ImagePopupContentComponent,
     SelectComponent,
     ComboboxComponent,
     DatePickerComponent,
@@ -354,5 +360,73 @@ describe('Ported UI Components', () => {
     fixture.detectChanges();
     expect(toast.toasts().length).toBe(0);
     expect(errors).toEqual([]);
+  });
+
+  it('opens image popup lightbox with visible sized image frame', async () => {
+    @Component({
+      standalone: true,
+      imports: [ImagePopupComponent, ImagePopupTriggerComponent, ImagePopupContentComponent],
+      template: `
+        <ui-image-popup [images]="images">
+          <ui-image-popup-trigger class="aspect-3/2 w-full max-w-sm" />
+          <ui-image-popup-content />
+        </ui-image-popup>
+      `,
+    })
+    class ImagePopupHostComponent {
+      images = [
+        {
+          src: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="160" height="107"><rect width="160" height="107" fill="red"/></svg>',
+          alt: 'Test mountain',
+          width: 1600,
+          height: 1067,
+        },
+      ];
+    }
+
+    const fixture = TestBed.createComponent(ImagePopupHostComponent);
+    fixture.detectChanges();
+
+    const trigger = fixture.nativeElement.querySelector('[data-slot="image-popup-trigger"]') as HTMLButtonElement;
+    expect(trigger).toBeTruthy();
+    const triggerRect = trigger.getBoundingClientRect();
+    expect(triggerRect.width).toBeGreaterThan(50);
+    expect(triggerRect.height).toBeGreaterThan(30);
+
+    trigger.click();
+    fixture.detectChanges();
+    await new Promise((r) => setTimeout(r, 50));
+
+    const content = document.querySelector('[data-slot="image-popup-content"]') as HTMLElement;
+    expect(content).toBeTruthy();
+    const img = content.querySelector('img') as HTMLImageElement;
+    expect(img).toBeTruthy();
+    const frame = img.parentElement as HTMLElement;
+    const frameRect = frame.getBoundingClientRect();
+    const imgRect = img.getBoundingClientRect();
+    const stage = frame.parentElement as HTMLElement;
+    console.log('IMAGE_POPUP_RECTS', {
+      triggerRect: { w: triggerRect.width, h: triggerRect.height },
+      paneClass: content.parentElement?.className,
+      paneRect: content.parentElement?.getBoundingClientRect().toJSON(),
+      contentComputed: {
+        position: getComputedStyle(content).position,
+        inset: getComputedStyle(content).inset,
+        width: getComputedStyle(content).width,
+        height: getComputedStyle(content).height,
+      },
+      contentRect: content.getBoundingClientRect().toJSON(),
+      stageRect: stage.getBoundingClientRect().toJSON(),
+      frameRect: { w: frameRect.width, h: frameRect.height },
+      imgRect: { w: imgRect.width, h: imgRect.height },
+    });
+    expect(frameRect.width).toBeGreaterThan(100);
+    expect(frameRect.height).toBeGreaterThan(100);
+    expect(imgRect.width).toBeGreaterThan(100);
+    expect(imgRect.height).toBeGreaterThan(100);
+
+    const closeBtn = content.querySelector('button[aria-label="Close"]') as HTMLButtonElement;
+    closeBtn.click();
+    fixture.detectChanges();
   });
 });
