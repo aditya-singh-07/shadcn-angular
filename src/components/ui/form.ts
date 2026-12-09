@@ -28,7 +28,7 @@ export class FormLabelDirective {
   readonly class = input<string>('');
   protected readonly computedClass = computed(() =>
     cn(
-      'text-sm leading-none font-medium select-none data-[error=true]:text-destructive',
+      'flex items-center gap-2 text-sm leading-none font-medium select-none data-[error=true]:text-destructive',
       this.class()
     )
   );
@@ -45,7 +45,7 @@ export class FormLabelDirective {
 export class FormDescriptionDirective {
   readonly class = input<string>('');
   protected readonly computedClass = computed(() =>
-    cn('text-xs text-muted-foreground', this.class())
+    cn('text-sm text-muted-foreground', this.class())
   );
 }
 
@@ -61,6 +61,6 @@ export class FormDescriptionDirective {
 export class FormMessageDirective {
   readonly class = input<string>('');
   protected readonly computedClass = computed(() =>
-    cn('text-xs font-medium text-destructive', this.class())
+    cn('text-sm text-destructive', this.class())
   );
 }

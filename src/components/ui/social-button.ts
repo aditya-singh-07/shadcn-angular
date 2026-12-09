@@ -118,7 +118,7 @@ export class SocialIconComponent {
       <ui-social-icon [provider]="provider()" />
     }
     @if (!iconOnly()) {
-      {{ label() }}
+      <ng-content>{{ label() }}</ng-content>
     }
   `,
   host: {

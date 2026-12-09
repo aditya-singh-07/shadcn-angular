@@ -7,7 +7,7 @@ export type ShineBorderVariant = 'sweep' | 'beam' | 'aurora' | 'dashed';
   selector: 'ui-shine-border',
   standalone: true,
   template: `
-    <div data-slot="shine-border-container" [class]="containerClass()">
+    @if (overlay()) {
       @if (glow()) {
         <div
           aria-hidden="true"
@@ -18,19 +18,36 @@ export type ShineBorderVariant = 'sweep' | 'beam' | 'aurora' | 'dashed';
       <div
         aria-hidden="true"
         data-slot="shine-border"
-        class="pointer-events-none absolute inset-0 rounded-[inherit]"
+        class="pointer-events-none absolute inset-0 z-10 rounded-[inherit]"
         [style]="maskStyle()"
       ></div>
-      <div class="relative z-10">
-        <ng-content />
+    } @else {
+      <div data-slot="shine-border-container" [class]="containerClass()">
+        @if (glow()) {
+          <div
+            aria-hidden="true"
+            class="pointer-events-none absolute -inset-1 rounded-[inherit] opacity-40 blur-md"
+            [style]="borderStyle()"
+          ></div>
+        }
+        <div
+          aria-hidden="true"
+          data-slot="shine-border"
+          class="pointer-events-none absolute inset-0 rounded-[inherit]"
+          [style]="maskStyle()"
+        ></div>
+        <div class="relative z-10">
+          <ng-content />
+        </div>
       </div>
-    </div>
+    }
   `,
   host: {
-    class: 'block',
+    '[class]': 'overlay() ? "contents" : "block"',
   },
 })
 export class ShineBorderComponent {
+  readonly overlay = input<boolean>(false);
   readonly variant = input<ShineBorderVariant>('beam');
   readonly borderWidth = input<number>(1.5);
   readonly duration = input<number>(6);

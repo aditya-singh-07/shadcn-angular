@@ -59,7 +59,7 @@ export class DialogComponent implements OnDestroy {
 
   protected readonly contentClass = computed(() =>
     cn(
-      'relative grid w-full max-w-[calc(100vw-2rem)] sm:max-w-sm gap-4 rounded-xl bg-popover p-4 text-sm text-popover-foreground ring-1 ring-foreground/10 shadow-lg outline-none animate-in fade-in-0 zoom-in-95 duration-100',
+      'relative grid w-full max-w-[calc(100%-2rem)] sm:max-w-sm gap-4 rounded-xl bg-popover p-4 text-sm text-popover-foreground ring-1 ring-foreground/10 duration-100 outline-none animate-in fade-in-0 zoom-in-95',
       this.class()
     )
   );
@@ -121,7 +121,7 @@ export class DialogComponent implements OnDestroy {
 export class DialogHeaderDirective {
   readonly class = input<string>('');
   protected readonly computedClass = computed(() =>
-    cn('flex flex-col gap-1.5 text-left', this.class())
+    cn('flex flex-col gap-2', this.class())
   );
 }
 
@@ -136,7 +136,7 @@ export class DialogHeaderDirective {
 export class DialogTitleDirective {
   readonly class = input<string>('');
   protected readonly computedClass = computed(() =>
-    cn('font-heading text-base leading-none font-semibold', this.class())
+    cn('font-heading text-base leading-none font-medium', this.class())
   );
 }
 

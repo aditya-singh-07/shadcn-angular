@@ -1,4 +1,4 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, ViewEncapsulation, computed, input } from '@angular/core';
 import { cn } from '@/lib/utils';
 
 /**
@@ -8,10 +8,12 @@ import { cn } from '@/lib/utils';
 @Component({
   selector: 'ui-shimmer',
   standalone: true,
+  encapsulation: ViewEncapsulation.None,
   template: `
     <span
       [class]="computedClass()"
       [style.--spread]="spreadPx()"
+      [style.--shimmer-duration]="duration() + 's'"
       [style.background-position]="'100% center'"
     >
       <ng-content />
@@ -41,6 +43,7 @@ import { cn } from '@/lib/utils';
 export class ShimmerComponent {
   readonly class = input<string>('');
   readonly spread = input<number>(2);
+  readonly duration = input<number>(2);
 
   protected readonly spreadPx = computed(() => `${this.spread() * 20}px`);
 

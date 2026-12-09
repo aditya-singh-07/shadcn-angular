@@ -64,20 +64,20 @@ export interface ComboboxOption<T = string> {
             class="h-9 w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground"
           />
         </div>
-        <div class="max-h-52 overflow-y-auto p-1">
+        <div class="max-h-72 scroll-py-1 overflow-y-auto overscroll-contain p-1">
           @for (opt of filteredOptions(); track opt.value) {
             <button
               type="button"
               (click)="selectOption(opt)"
-              class="relative flex w-full cursor-pointer items-center justify-between rounded-md py-1.5 pr-8 pl-2 text-sm outline-none hover:bg-accent hover:text-accent-foreground"
+              class="relative flex w-full cursor-default items-center gap-2 rounded-md py-1 pr-8 pl-1.5 text-sm outline-hidden select-none hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
             >
               <span class="truncate">{{ opt.label }}</span>
               @if (value() === opt.value) {
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="absolute right-2 size-4"><path d="M20 6 9 17l-5-5"/></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="pointer-events-none absolute right-2 size-4"><path d="M20 6 9 17l-5-5"/></svg>
               }
             </button>
           } @empty {
-            <div class="py-4 text-center text-xs text-muted-foreground">
+            <div class="w-full py-2 text-center text-sm text-muted-foreground">
               No results found.
             </div>
           }

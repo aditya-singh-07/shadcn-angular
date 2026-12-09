@@ -14,7 +14,7 @@ export const itemVariants = cva(
       size: {
         default: 'gap-2.5 px-3 py-2.5',
         sm: 'gap-2.5 px-3 py-2.5',
-        xs: 'gap-2 px-2.5 py-2',
+        xs: 'gap-2 px-2.5 py-2 in-data-[slot=dropdown-menu-content]:p-0',
       },
     },
     defaultVariants: {
@@ -58,7 +58,7 @@ export class ItemDirective {
 export class ItemGroupDirective {
   readonly class = input<string>('');
   protected readonly computedClass = computed(() =>
-    cn('group/item-group flex w-full flex-col gap-2', this.class())
+    cn('group/item-group flex w-full flex-col gap-4 has-data-[size=sm]:gap-2.5 has-data-[size=xs]:gap-2', this.class())
   );
 }
 
@@ -67,6 +67,7 @@ export class ItemGroupDirective {
   standalone: true,
   host: {
     'data-slot': 'item-media',
+    '[attr.data-variant]': 'variant()',
     '[class]': 'computedClass()',
   },
 })
@@ -75,7 +76,8 @@ export class ItemMediaDirective {
   readonly class = input<string>('');
   protected readonly computedClass = computed(() =>
     cn(
-      'flex shrink-0 items-center justify-center gap-2 [&_svg]:pointer-events-none',
+      'flex shrink-0 items-center justify-center gap-2 group-has-data-[slot=item-description]/item:translate-y-0.5 group-has-data-[slot=item-description]/item:self-start [&_svg]:pointer-events-none',
+      this.variant() === 'default' && 'bg-transparent',
       this.variant() === 'icon' &&
         "size-8 rounded-sm border bg-muted [&_svg:not([class*='size-'])]:size-4",
       this.variant() === 'image' &&
@@ -96,7 +98,7 @@ export class ItemMediaDirective {
 export class ItemContentDirective {
   readonly class = input<string>('');
   protected readonly computedClass = computed(() =>
-    cn('flex flex-1 flex-col gap-0.5', this.class())
+    cn('flex flex-1 flex-col gap-1 group-data-[size=xs]/item:gap-0 [&+[data-slot=item-content]]:flex-none', this.class())
   );
 }
 
@@ -112,7 +114,7 @@ export class ItemTitleDirective {
   readonly class = input<string>('');
   protected readonly computedClass = computed(() =>
     cn(
-      'flex w-fit items-center gap-2 text-sm leading-snug font-medium',
+      'line-clamp-1 flex w-fit items-center gap-2 text-sm leading-snug font-medium underline-offset-4',
       this.class()
     )
   );
@@ -130,7 +132,7 @@ export class ItemDescriptionDirective {
   readonly class = input<string>('');
   protected readonly computedClass = computed(() =>
     cn(
-      'line-clamp-2 text-left text-sm leading-normal font-normal text-muted-foreground',
+      'line-clamp-2 text-left text-sm leading-normal font-normal text-muted-foreground group-data-[size=xs]/item:text-xs [&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary',
       this.class()
     )
   );

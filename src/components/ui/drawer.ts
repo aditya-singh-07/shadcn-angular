@@ -60,7 +60,7 @@ export class DrawerComponent implements OnDestroy {
 
   readonly open = model<boolean>(false);
   readonly direction = input<'bottom' | 'top' | 'left' | 'right'>('bottom');
-  readonly showHandle = input<boolean>(true);
+  readonly showHandle = input<boolean>(false);
   readonly trigger = input<boolean>(true);
   readonly class = input<string>('');
 
@@ -136,14 +136,14 @@ export class DrawerCloseDirective {
 @Directive({
   selector: '[uiDrawerHeader], ui-drawer-header',
   standalone: true,
-  host: { 'data-slot': 'drawer-header', class: 'flex flex-col gap-1 p-4 pb-2 text-left' },
+  host: { 'data-slot': 'drawer-header', class: 'flex flex-col gap-0.5 p-4 pb-0 text-center md:gap-0.5 md:text-left' },
 })
 export class DrawerHeaderDirective {}
 
 @Directive({
   selector: '[uiDrawerFooter], ui-drawer-footer',
   standalone: true,
-  host: { 'data-slot': 'drawer-footer', class: 'mt-auto flex flex-col gap-2 p-4 pt-2' },
+  host: { 'data-slot': 'drawer-footer', class: 'mt-auto flex flex-col gap-2 p-4' },
 })
 export class DrawerFooterDirective {}
 

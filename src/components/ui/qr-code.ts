@@ -9,11 +9,12 @@ import { cn } from '@/lib/utils';
       <svg
         [attr.width]="size()"
         [attr.height]="size()"
-        viewBox="0 0 21 21"
+        viewBox="-2 -2 25 25"
         shape-rendering="crispEdges"
         [attr.aria-label]="'QR code for ' + value()"
+        class="block rounded-md"
       >
-        <rect width="21" height="21" fill="white" />
+        <rect x="-2" y="-2" width="25" height="25" fill="white" />
         @for (cell of cells(); track $index) {
           <rect [attr.x]="cell.x" [attr.y]="cell.y" width="1" height="1" fill="black" />
         }
@@ -25,12 +26,12 @@ import { cn } from '@/lib/utils';
   },
 })
 export class QrCodeComponent {
-  readonly value = input<string>('https://angular.dev');
-  readonly size = input<number>(128);
+  readonly value = input<string>('https://shadcnuikit.com');
+  readonly size = input<number>(180);
   readonly class = input<string>('');
 
   protected readonly computedClass = computed(() =>
-    cn('inline-flex rounded-xl border bg-white p-2.5 shadow-2xs', this.class())
+    cn('inline-flex overflow-hidden rounded-lg border bg-white p-1.5 shadow-2xs', this.class())
   );
 
   protected readonly cells = computed(() => {

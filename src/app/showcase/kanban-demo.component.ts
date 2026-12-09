@@ -215,7 +215,7 @@ const INITIAL_LEADS: Lead[] = [
           <div class="grid min-w-max auto-cols-[16.5rem] grid-flow-col gap-3">
             @for (stage of stages; track stage.id) {
               @let stageLeads = leadsIn(stage.id);
-              <div uiKanbanBoard class="bg-muted/50 rounded-xl border-0 shadow-none">
+              <div uiKanbanBoard>
                 <div uiKanbanHeader class="px-3 pt-3 pb-1 text-sm font-medium">
                   <div class="flex items-center gap-2">
                     <span [class]="'size-2 shrink-0 rounded-full ' + stage.dot"></span>
@@ -253,7 +253,7 @@ const INITIAL_LEADS: Lead[] = [
                       uiKanbanCard
                       cdkDrag
                       [cdkDragData]="lead"
-                      class="rounded-xl shadow-none space-y-2"
+                      class="gap-2"
                     >
                       <div class="flex items-start justify-between gap-2">
                         <div class="min-w-0">

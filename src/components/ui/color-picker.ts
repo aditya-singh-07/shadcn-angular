@@ -50,13 +50,13 @@ function hexToHsv(hex: string): { h: number; s: number; v: number } | null {
       <div
         data-slot="color-picker-area"
         (pointerdown)="startAreaDrag($event)"
-        class="relative h-36 w-full cursor-crosshair overflow-hidden rounded-lg border border-border select-none touch-none"
+        class="relative h-40 w-full cursor-crosshair overflow-hidden rounded-md border border-border select-none touch-none"
         [style.background-color]="'hsl(' + hue() + ', 100%, 50%)'"
       >
         <div class="absolute inset-0 bg-gradient-to-r from-white to-transparent"></div>
         <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent"></div>
         <div
-          class="pointer-events-none absolute size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow-sm ring-1 ring-black/30"
+          class="pointer-events-none absolute size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow-sm ring-1 ring-black/20 focus-visible:ring-[3px] focus-visible:ring-ring/50"
           [style.left.%]="sat() * 100"
           [style.top.%]="(1 - val()) * 100"
         ></div>
@@ -69,7 +69,7 @@ function hexToHsv(hex: string): { h: number; s: number; v: number } | null {
           style="background: linear-gradient(to right, #f00 0%, #ff0 17%, #0f0 33%, #0ff 50%, #00f 67%, #f0f 83%, #f00 100%)"
         ></div>
         <div
-          class="pointer-events-none absolute size-3.5 -translate-x-1/2 rounded-full border-2 border-white shadow-sm ring-1 ring-black/30"
+          class="pointer-events-none absolute size-4 -translate-x-1/2 rounded-full border-2 border-white shadow-sm ring-1 ring-black/20"
           [style.left.%]="(hue() / 360) * 100"
           [style.background-color]="'hsl(' + hue() + ', 100%, 50%)'"
         ></div>
@@ -89,7 +89,7 @@ function hexToHsv(hex: string): { h: number; s: number; v: number } | null {
       <div class="flex items-center gap-2">
         <span
           data-slot="color-picker-swatch"
-          class="size-7 shrink-0 rounded-md border border-border shadow-xs"
+          class="size-9 shrink-0 rounded-md border border-border shadow-xs"
           [style.background-color]="value()"
         ></span>
         <input
@@ -98,16 +98,16 @@ function hexToHsv(hex: string): { h: number; s: number; v: number } | null {
           [disabled]="isDisabled()"
           (input)="onHexInput($any($event.target).value)"
           aria-label="Hex color"
-          class="h-7 w-full rounded-md border border-input bg-transparent px-2 font-mono text-xs uppercase outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 dark:bg-input/30"
+          class="h-8 w-full rounded-lg border border-input bg-transparent px-2.5 font-mono text-sm uppercase outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 dark:bg-input/30"
         />
         <button
           type="button"
           [disabled]="isDisabled()"
           (click)="pickFromScreen()"
           aria-label="Pick from screen"
-          class="inline-flex size-7 shrink-0 items-center justify-center rounded-md border border-input bg-background text-muted-foreground hover:bg-muted hover:text-foreground disabled:opacity-50 cursor-pointer"
+          class="inline-flex size-8 shrink-0 items-center justify-center rounded-lg border border-input bg-background text-muted-foreground hover:bg-muted hover:text-foreground disabled:opacity-50 cursor-pointer"
         >
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="size-3.5" aria-hidden="true"><path d="m2 22 1-1h3l9-9"/><path d="M3 21v-3l9-9"/><path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="size-4" aria-hidden="true"><path d="m2 22 1-1h3l9-9"/><path d="M3 21v-3l9-9"/><path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z"/></svg>
         </button>
       </div>
     </div>
@@ -131,7 +131,7 @@ export class ColorPickerComponent implements ControlValueAccessor {
   private onTouched: () => void = () => {};
 
   protected readonly computedClass = computed(() =>
-    cn('flex w-60 flex-col gap-3 rounded-xl border bg-popover p-3 text-popover-foreground shadow-sm', this.class())
+    cn('flex w-64 flex-col gap-3', this.class())
   );
 
   startAreaDrag(event: PointerEvent): void {

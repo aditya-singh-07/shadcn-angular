@@ -30,7 +30,7 @@ export type BannerVariants = VariantProps<typeof bannerVariants>;
   standalone: true,
   template: `
     @if (!dismissed()) {
-      <div role="status" data-slot="banner" [class]="computedClass()">
+      <div role="status" data-slot="banner" [attr.data-variant]="variant()" [class]="computedClass()">
         <div class="flex flex-1 items-center gap-2.5">
           <ng-content />
         </div>

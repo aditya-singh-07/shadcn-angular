@@ -1,4 +1,4 @@
-import { Component, Directive, computed, inject, input, signal } from '@angular/core';
+import { Component, Directive, ElementRef, HostListener, computed, inject, input, signal } from '@angular/core';
 import { cn } from '@/lib/utils';
 
 /** Horizontal menu bar holding multiple `ui-menubar-menu`s. */
@@ -34,14 +34,25 @@ export class MenubarComponent {
   host: { class: 'contents' },
 })
 export class MenubarMenuComponent {
+  private readonly elRef = inject(ElementRef<HTMLElement>);
   readonly open = signal(false);
   readonly class = input<string>('');
   protected readonly computedClass = computed(() =>
-    cn('absolute left-0 top-[calc(100%+8px)] z-50 min-w-36 rounded-lg bg-popover p-1 text-popover-foreground shadow-md ring-1 ring-foreground/10 animate-in fade-in-0 zoom-in-95', this.class()),
+    cn('absolute left-0 top-[calc(100%+8px)] z-50 min-w-36 rounded-lg bg-popover p-1 text-popover-foreground shadow-md ring-1 ring-foreground/10 duration-100 animate-in fade-in-0 zoom-in-95', this.class()),
   );
   protected readonly contentClass = this.computedClass;
+  @HostListener('document:click', ['$event'])
+  onDocClick(ev: MouseEvent): void {
+    if (this.open() && !this.elRef.nativeElement.contains(ev.target as Node)) {
+      this.open.set(false);
+    }
+  }
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    if (this.open()) this.open.set(false);
+  }
   hoverClose(): void {
-    // keep open until click outside; no-op placeholder for hover
+    // closed on document click or Escape
   }
   toggle(): void {
     this.open.update((v) => !v);
@@ -90,7 +101,7 @@ export class MenubarItemDirective {
   readonly class = input<string>('');
   protected readonly computedClass = computed(() =>
     cn(
-      "group/menubar-item relative flex cursor-pointer items-center gap-1.5 rounded-md px-1.5 py-1 text-sm outline-none select-none hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground data-inset:pl-7 data-[variant=destructive]:text-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+      "group/menubar-item relative flex cursor-pointer items-center gap-1.5 rounded-md px-1.5 py-1 text-sm outline-hidden select-none hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground data-inset:pl-7 data-[variant=destructive]:text-destructive data-[variant=destructive]:focus:bg-destructive/10 data-[variant=destructive]:focus:text-destructive dark:data-[variant=destructive]:focus:bg-destructive/20 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
       this.class(),
     ),
   );
@@ -104,7 +115,7 @@ export class MenubarItemDirective {
 export class MenubarLabelDirective {
   readonly inset = input<boolean>(false);
   readonly class = input<string>('');
-  protected readonly computedClass = computed(() => cn('px-1.5 py-1 text-xs font-medium text-muted-foreground data-inset:pl-7', this.class()));
+  protected readonly computedClass = computed(() => cn('px-1.5 py-1 text-sm font-medium data-inset:pl-7', this.class()));
 }
 
 @Directive({

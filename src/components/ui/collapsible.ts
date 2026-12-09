@@ -8,6 +8,7 @@ import { cn } from '@/lib/utils';
   host: {
     'data-slot': 'collapsible',
     '[attr.data-state]': 'open() ? "open" : "closed"',
+    '[attr.data-disabled]': 'disabled() ? "" : null',
   },
 })
 export class CollapsibleDirective {
@@ -28,6 +29,8 @@ export class CollapsibleDirective {
     'data-slot': 'collapsible-trigger',
     '[attr.aria-expanded]': 'collapsible.open()',
     '[attr.data-state]': 'collapsible.open() ? "open" : "closed"',
+    '[attr.data-disabled]': 'collapsible.disabled() ? "" : null',
+    '[attr.disabled]': 'collapsible.disabled() ? "" : null',
     '(click)': 'collapsible.toggle()',
   },
 })

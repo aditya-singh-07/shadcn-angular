@@ -15,10 +15,14 @@ export type IndicatorSize = 'sm' | 'default' | 'lg';
 export type IndicatorEffect = 'none' | 'pulse' | 'ping' | 'spin';
 
 const POSITION_CLASSES: Record<IndicatorPosition, string> = {
-  'top-right': 'top-0 right-0 translate-x-1/2 -translate-y-1/2',
-  'top-left': 'top-0 left-0 -translate-x-1/2 -translate-y-1/2',
-  'bottom-right': 'right-0 bottom-0 translate-x-1/2 translate-y-1/2',
-  'bottom-left': 'bottom-0 left-0 -translate-x-1/2 translate-y-1/2',
+  'top-right':
+    'top-0 right-0 translate-x-1/2 -translate-y-1/2 group-data-[shape=circle]/indicator:top-[14.6%] group-data-[shape=circle]/indicator:right-[14.6%]',
+  'top-left':
+    'top-0 left-0 -translate-x-1/2 -translate-y-1/2 group-data-[shape=circle]/indicator:top-[14.6%] group-data-[shape=circle]/indicator:left-[14.6%]',
+  'bottom-right':
+    'right-0 bottom-0 translate-x-1/2 translate-y-1/2 group-data-[shape=circle]/indicator:right-[14.6%] group-data-[shape=circle]/indicator:bottom-[14.6%]',
+  'bottom-left':
+    'bottom-0 left-0 -translate-x-1/2 translate-y-1/2 group-data-[shape=circle]/indicator:bottom-[14.6%] group-data-[shape=circle]/indicator:left-[14.6%]',
   top: 'top-0 left-1/2 -translate-x-1/2 -translate-y-1/2',
   bottom: 'bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2',
 };
@@ -45,20 +49,22 @@ const SIZE: Record<IndicatorSize, { pill: string; dot: string }> = {
   standalone: true,
   template: `
     <span data-slot="indicator" [attr.data-shape]="shape()" [class]="computedClass()">
-      <span class="relative inline-flex items-center gap-2">
-        @if (label() || variant()) {
+      @if (label() || variant()) {
+        <span class="relative inline-flex items-center gap-2">
           <span class="relative flex" [class]="dotSizeClass()">
             @if (ping()) {
               <span [class]="'absolute inline-flex h-full w-full animate-ping rounded-full opacity-75 ' + colorClass()"></span>
             }
             <span [class]="'relative inline-flex rounded-full ' + dotSizeClass() + ' ' + colorClass()"></span>
           </span>
-        }
+          <ng-content />
+          @if (label()) {
+            <span class="text-xs font-medium text-muted-foreground">{{ label() }}</span>
+          }
+        </span>
+      } @else {
         <ng-content />
-        @if (label()) {
-          <span class="text-xs font-medium text-muted-foreground">{{ label() }}</span>
-        }
-      </span>
+      }
     </span>
   `,
   host: { class: 'contents' },
@@ -127,7 +133,6 @@ export class IndicatorComponent {
           </span>
         </span>
       }
-      <ng-content />
     </span>
   `,
   host: { class: 'contents' },

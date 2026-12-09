@@ -30,7 +30,7 @@ const STRENGTH_LABELS = ['Too weak', 'Weak', 'Fair', 'Good', 'Strong'] as const;
           [placeholder]="placeholder()"
           [disabled]="isDisabled()"
           (input)="onInput($event)"
-          class="h-8 w-full min-w-0 bg-transparent px-2.5 py-1 text-sm outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed"
+          class="h-8 w-full min-w-0 bg-transparent px-2.5 py-1 text-base md:text-sm outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50"
         />
         <button
           type="button"

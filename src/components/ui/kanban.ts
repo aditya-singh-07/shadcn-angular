@@ -85,7 +85,7 @@ export class KanbanCardDirective {
   readonly class = input<string>('');
   protected readonly computedClass = computed(() =>
     cn(
-      'block cursor-grab rounded-md bg-card p-3 text-card-foreground shadow-sm ring-1 ring-foreground/10 transition-shadow hover:shadow-md active:cursor-grabbing',
+      'flex flex-col gap-4 cursor-grab rounded-md bg-card p-3 text-card-foreground shadow-sm border',
       this.class()
     )
   );
@@ -104,11 +104,11 @@ export class KanbanCardDirective {
       @for (col of columns(); track col.id; let colIdx = $index) {
         <div
           data-slot="kanban-board"
-          class="flex min-w-56 flex-1 flex-col divide-y overflow-hidden rounded-xl bg-muted/50 text-sm"
+          class="flex size-full min-h-40 flex-1 flex-col divide-y overflow-hidden rounded-md border bg-secondary text-xs shadow-sm"
         >
           <div
             data-slot="kanban-header"
-            class="flex items-center justify-between gap-2 px-3 pt-3 pb-1.5 text-sm font-medium"
+            class="m-0 flex items-center justify-between gap-2 p-2 font-semibold text-sm"
           >
             <div class="flex items-center gap-2 min-w-0">
               @if (col.color) {

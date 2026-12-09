@@ -36,7 +36,7 @@ export class ToggleGroupDirective {
 
   protected readonly computedClass = computed(() =>
     cn(
-      'group/toggle-group flex w-fit flex-row items-center gap-(--spacing(var(--gap))) rounded-lg data-[size=sm]:rounded-[min(var(--radius-md),10px)] data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch',
+      'group/toggle-group flex w-fit flex-row items-center gap-[calc(var(--spacing)*var(--gap))] rounded-lg data-[size=sm]:rounded-[min(var(--radius-md),10px)] data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch',
       this.class()
     )
   );
@@ -70,6 +70,9 @@ export class ToggleGroupDirective {
     type: 'button',
     '[attr.aria-pressed]': 'isSelected()',
     '[attr.data-state]': 'isSelected() ? "on" : "off"',
+    '[attr.data-variant]': 'effectiveVariant()',
+    '[attr.data-size]': 'effectiveSize()',
+    '[attr.data-spacing]': 'group.spacing()',
     '[disabled]': 'group.disabled() || disabled()',
     '[class]': 'computedClass()',
     '(click)': 'onClick()',
@@ -78,8 +81,13 @@ export class ToggleGroupDirective {
 export class ToggleGroupItemComponent {
   protected readonly group = inject(ToggleGroupDirective);
   readonly value = input.required<string>();
+  readonly variant = input<ToggleVariants['variant'] | undefined>(undefined);
+  readonly size = input<ToggleVariants['size'] | undefined>(undefined);
   readonly disabled = input<boolean>(false);
   readonly class = input<string>('');
+
+  protected readonly effectiveVariant = computed(() => this.variant() ?? this.group.variant());
+  protected readonly effectiveSize = computed(() => this.size() ?? this.group.size());
 
   protected readonly isSelected = computed(() =>
     this.group.isSelected(this.value())
@@ -87,7 +95,7 @@ export class ToggleGroupItemComponent {
 
   protected readonly computedClass = computed(() =>
     cn(
-      toggleVariants({ variant: this.group.variant(), size: this.group.size() }),
+      toggleVariants({ variant: this.effectiveVariant(), size: this.effectiveSize() }),
       'shrink-0 group-data-[spacing=0]/toggle-group:rounded-none group-data-[spacing=0]/toggle-group:px-2 focus:z-10 focus-visible:z-10 group-data-[orientation=horizontal]/toggle-group:data-[spacing=0]:first:rounded-l-lg group-data-[orientation=vertical]/toggle-group:data-[spacing=0]:first:rounded-t-lg group-data-[orientation=horizontal]/toggle-group:data-[spacing=0]:last:rounded-r-lg group-data-[orientation=vertical]/toggle-group:data-[spacing=0]:last:rounded-b-lg group-data-[orientation=horizontal]/toggle-group:data-[spacing=0]:data-[variant=outline]:border-l-0 group-data-[orientation=vertical]/toggle-group:data-[spacing=0]:data-[variant=outline]:border-t-0 group-data-[orientation=horizontal]/toggle-group:data-[spacing=0]:data-[variant=outline]:first:border-l group-data-[orientation=vertical]/toggle-group:data-[spacing=0]:data-[variant=outline]:first:border-t',
       this.class()
     )

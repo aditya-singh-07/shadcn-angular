@@ -48,7 +48,7 @@ export class ContextMenuComponent implements OnDestroy {
 
   protected readonly contentClass = computed(() =>
     cn(
-      'z-50 min-w-44 overflow-hidden rounded-lg bg-popover p-1 text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-none animate-in fade-in-0 zoom-in-95 duration-100',
+      'z-50 min-w-36 overflow-x-hidden overflow-y-auto rounded-lg bg-popover p-1 text-popover-foreground shadow-md ring-1 ring-foreground/10 duration-100 outline-none animate-in fade-in-0 zoom-in-95',
       this.class()
     )
   );

@@ -1,4 +1,4 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
 import { cn } from '@/lib/utils';
 
 /** Root. `value`/`max`. Renders built-in track+indicator unless you compose them. */
@@ -14,7 +14,7 @@ import { cn } from '@/lib/utils';
       >
         <div
           data-slot="progress-indicator"
-          class="h-full bg-primary transition-all duration-300"
+          class="h-full bg-primary transition-all"
           [style.width.%]="clampedValue()"
         ></div>
       </div>
@@ -81,11 +81,18 @@ export class ProgressLabelComponent {
 @Component({
   selector: 'ui-progress-value',
   standalone: true,
-  template: `<span data-slot="progress-value" [class]="computedClass()"><ng-content /></span>`,
+  template: `<span data-slot="progress-value" [class]="computedClass()"><ng-content>{{ autoValue() }}</ng-content></span>`,
   host: { class: 'contents' },
 })
 export class ProgressValueComponent {
+  private readonly parent = inject(ProgressComponent, { optional: true });
   readonly class = input<string>('');
+  protected readonly autoValue = computed(() => {
+    if (!this.parent) return '';
+    const m = this.parent.max() || 100;
+    const pct = Math.round(Math.min(100, Math.max(0, (this.parent.value() / m) * 100)));
+    return `${pct}%`;
+  });
   protected readonly computedClass = computed(() =>
     cn('ml-auto text-sm text-muted-foreground tabular-nums', this.class()),
   );

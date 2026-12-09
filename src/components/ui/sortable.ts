@@ -1,35 +1,39 @@
 import { Component, computed, input, model } from '@angular/core';
+import { CdkDragDrop, DragDropModule, moveItemInArray } from '@angular/cdk/drag-drop';
 import { cn } from '@/lib/utils';
+
+export interface SortableFeatureItem {
+  id: string;
+  title: string;
+  badge?: string;
+}
 
 @Component({
   selector: 'ui-sortable',
   standalone: true,
+  imports: [DragDropModule],
   template: `
-    <div data-slot="sortable" [class]="computedClass()">
-      @for (item of items(); track item; let idx = $index) {
+    <div
+      data-slot="sortable"
+      cdkDropList
+      (cdkDropListDropped)="onDrop($event)"
+      [class]="computedClass()"
+    >
+      @for (entry of normalizedItems(); track entry.id; let idx = $index) {
         <div
-          class="flex items-center justify-between gap-2 rounded-lg border bg-card px-3 py-2 text-sm text-card-foreground shadow-2xs"
+          cdkDrag
+          class="flex cursor-grab items-center gap-3 rounded-lg border bg-card px-3 py-2.5 text-sm text-card-foreground shadow-2xs active:cursor-grabbing"
         >
-          <span class="flex items-center gap-2">
-            <span class="text-muted-foreground select-none">⋮⋮</span>
-            <span>{{ item }}</span>
+          <span class="w-4 text-center text-xs font-medium text-muted-foreground tabular-nums">
+            {{ idx + 1 }}
           </span>
-          <div class="flex items-center gap-1">
-            <button
-              type="button"
-              (click)="move(idx, -1)"
-              [disabled]="idx === 0"
-              aria-label="Move up"
-              class="rounded px-1.5 py-0.5 text-xs text-muted-foreground hover:bg-muted hover:text-foreground disabled:opacity-30 cursor-pointer"
-            >↑</button>
-            <button
-              type="button"
-              (click)="move(idx, 1)"
-              [disabled]="idx === items().length - 1"
-              aria-label="Move down"
-              class="rounded px-1.5 py-0.5 text-xs text-muted-foreground hover:bg-muted hover:text-foreground disabled:opacity-30 cursor-pointer"
-            >↓</button>
-          </div>
+          <span class="flex-1 font-medium">{{ entry.title }}</span>
+          @if (entry.badge) {
+            <span class="inline-flex h-5 items-center rounded-full bg-secondary px-2 text-xs font-medium text-secondary-foreground tabular-nums">
+              {{ entry.badge }}
+            </span>
+          }
+          <span class="text-muted-foreground select-none" aria-hidden="true">⋮⋮</span>
         </div>
       }
     </div>
@@ -39,18 +43,22 @@ import { cn } from '@/lib/utils';
   },
 })
 export class SortableComponent {
-  readonly items = model<string[]>([]);
+  readonly items = model<(string | SortableFeatureItem)[]>([]);
   readonly class = input<string>('');
+
+  protected readonly normalizedItems = computed<SortableFeatureItem[]>(() =>
+    this.items().map((item) =>
+      typeof item === 'string' ? { id: item, title: item } : item
+    )
+  );
 
   protected readonly computedClass = computed(() =>
     cn('flex w-full flex-col gap-2', this.class())
   );
 
-  move(idx: number, delta: number): void {
-    const target = idx + delta;
+  onDrop(event: CdkDragDrop<(string | SortableFeatureItem)[]>): void {
     const list = [...this.items()];
-    if (target < 0 || target >= list.length) return;
-    [list[idx], list[target]] = [list[target], list[idx]];
+    moveItemInArray(list, event.previousIndex, event.currentIndex);
     this.items.set(list);
   }
 }

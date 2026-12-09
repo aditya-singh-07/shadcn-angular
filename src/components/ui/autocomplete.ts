@@ -41,13 +41,32 @@ import { cn } from '@/lib/utils';
         (input)="onInput($event)"
         [class]="inputClass()"
       />
+      @if (showClear() && value() && !isDisabled()) {
+        <button
+          type="button"
+          (click)="clearValue()"
+          aria-label="Clear"
+          class="absolute top-1/2 right-2 -translate-y-1/2 inline-flex size-5 items-center justify-center rounded text-muted-foreground hover:text-foreground cursor-pointer"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="size-3.5"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      } @else if (showTrigger()) {
+        <button
+          type="button"
+          (click)="onFocus()"
+          aria-label="Toggle suggestions"
+          class="absolute top-1/2 right-2 -translate-y-1/2 inline-flex size-5 items-center justify-center rounded text-muted-foreground hover:text-foreground cursor-pointer"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="size-3.5"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
+        </button>
+      }
     </div>
 
     <ng-template #listTpl>
       <div
         role="listbox"
         data-slot="autocomplete-content"
-        class="z-50 max-h-56 overflow-y-auto rounded-lg bg-popover p-1 text-popover-foreground shadow-md ring-1 ring-foreground/10 animate-in fade-in-0 zoom-in-95 duration-100"
+        class="z-50 max-h-96 overflow-y-auto rounded-lg bg-popover py-0.5 px-1 text-popover-foreground shadow-md ring-1 ring-foreground/10 animate-in fade-in-0 zoom-in-95 duration-100"
         [style.width.px]="triggerWidth()"
       >
         @for (item of filtered(); track item) {
@@ -55,12 +74,12 @@ import { cn } from '@/lib/utils';
             type="button"
             role="option"
             (click)="pick(item)"
-            class="flex w-full cursor-pointer items-center rounded-md px-2 py-1.5 text-left text-sm hover:bg-accent hover:text-accent-foreground"
+            class="flex w-full cursor-default items-center rounded-md px-1.5 py-1 text-left text-sm outline-hidden select-none hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
           >
             {{ item }}
           </button>
         } @empty {
-          <div class="py-3 text-center text-xs text-muted-foreground">No matches</div>
+          <div class="py-2 text-center text-sm text-muted-foreground">No matches</div>
         }
       </div>
     </ng-template>
@@ -82,6 +101,9 @@ export class AutocompleteComponent implements ControlValueAccessor, OnDestroy {
   readonly value = model<string>('');
   readonly placeholder = input<string>('Type to search...');
   readonly disabled = input<boolean>(false);
+  readonly size = input<'sm' | 'default' | 'lg'>('default');
+  readonly showClear = input<boolean>(false);
+  readonly showTrigger = input<boolean>(false);
   readonly class = input<string>('');
 
   protected readonly open = signal(false);
@@ -98,12 +120,14 @@ export class AutocompleteComponent implements ControlValueAccessor, OnDestroy {
     return this.suggestions().filter((s) => s.toLowerCase().includes(q));
   });
 
-  protected readonly inputClass = computed(() =>
-    cn(
-      'h-8 w-full min-w-0 rounded-lg border border-input bg-transparent px-2.5 py-1 text-sm transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 dark:bg-input/30',
+  protected readonly inputClass = computed(() => {
+    const sizeCls = this.size() === 'sm' ? 'h-7' : this.size() === 'lg' ? 'h-9' : 'h-8';
+    return cn(
+      'w-full min-w-0 rounded-lg border border-input bg-transparent px-2.5 py-1 text-base md:text-sm transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 disabled:pointer-events-none disabled:opacity-50 dark:bg-input/30 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40',
+      sizeCls,
       this.class()
-    )
-  );
+    );
+  });
 
   constructor() {
     effect(() => {
@@ -131,6 +155,12 @@ export class AutocompleteComponent implements ControlValueAccessor, OnDestroy {
     this.onChange(item);
     this.onTouched();
     this.open.set(false);
+  }
+
+  clearValue(): void {
+    this.value.set('');
+    this.onChange('');
+    this.onTouched();
   }
 
   private attach(): void {

@@ -19,7 +19,7 @@ import { cn } from '@/lib/utils';
           data-slot="divider-content"
           class="flex shrink-0 items-center gap-1.5 text-sm text-muted-foreground"
         >
-          {{ label() }}
+          <ng-content>{{ label() }}</ng-content>
         </div>
         @if (align() !== 'end') {
           <span aria-hidden="true" [class]="lineClass()"></span>

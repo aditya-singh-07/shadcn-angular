@@ -89,19 +89,35 @@ export class AccordionItemDirective {
   standalone: true,
   template: `
     <span class="flex-1 text-left"><ng-content /></span>
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      class="pointer-events-none ml-auto size-4 shrink-0 text-muted-foreground transition-transform duration-200"
-      [class.rotate-180]="item.isOpen()"
-    >
-      <path d="m6 9 6 6 6-6" />
-    </svg>
+    @if (item.isOpen()) {
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        data-slot="accordion-trigger-icon"
+        class="pointer-events-none ml-auto size-4 shrink-0 text-muted-foreground"
+      >
+        <path d="m18 15-6-6-6 6" />
+      </svg>
+    } @else {
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        data-slot="accordion-trigger-icon"
+        class="pointer-events-none ml-auto size-4 shrink-0 text-muted-foreground"
+      >
+        <path d="m6 9 6 6 6-6" />
+      </svg>
+    }
   `,
   host: {
     'data-slot': 'accordion-trigger',
@@ -119,7 +135,7 @@ export class AccordionTriggerComponent {
 
   protected readonly computedClass = computed(() =>
     cn(
-      'group/accordion-trigger relative flex w-full items-center justify-between rounded-lg border border-transparent py-2.5 text-left text-sm font-medium transition-all outline-none hover:underline focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 cursor-pointer',
+      'group/accordion-trigger relative flex flex-1 w-full items-start justify-between rounded-lg border border-transparent py-2.5 text-left text-sm font-medium transition-all outline-none hover:underline focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:after:border-ring aria-disabled:pointer-events-none aria-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 cursor-pointer',
       this.class()
     )
   );

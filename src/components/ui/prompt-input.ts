@@ -72,12 +72,14 @@ export class PromptInputRootComponent {
     <div data-slot="prompt-input" [class]="computedClass()">
       <textarea rows="2" [value]="value()" [placeholder]="placeholder()"
         (input)="value.set($any($event.target).value)" (keydown.enter)="onEnter($event)"
-        class="w-full resize-none bg-transparent px-3 pt-3 pb-2 text-sm outline-none placeholder:text-muted-foreground"></textarea>
-      <div class="flex items-center justify-between border-t px-3 py-2">
-        <div class="flex items-center gap-1.5 text-xs text-muted-foreground"></div>
+        class="w-full resize-none bg-transparent px-3 pt-3 pb-1.5 text-sm outline-none placeholder:text-muted-foreground"></textarea>
+      <div class="flex items-center justify-between px-3 pb-2.5 pt-1">
+        <div class="flex items-center gap-1.5 text-xs text-muted-foreground">
+          <ng-content select="[slot=hint]" />
+        </div>
         <button type="button" (click)="emit()" [disabled]="!value().trim()" aria-label="Send message"
-          class="inline-flex size-7 items-center justify-center rounded-lg bg-primary text-primary-foreground transition-opacity hover:bg-primary/90 disabled:opacity-40 cursor-pointer">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="size-3.5"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+          class="inline-flex size-8 items-center justify-center rounded-full bg-primary text-primary-foreground transition-opacity hover:bg-primary/90 disabled:opacity-40 cursor-pointer">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="size-4"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
         </button>
       </div>
     </div>

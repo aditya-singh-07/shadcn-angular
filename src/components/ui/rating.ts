@@ -72,7 +72,7 @@ import { cn } from '@/lib/utils';
               [disabled]="isDisabled() || readonly()"
               (mouseenter)="!readonly() && hovered.set(star - 0.5)"
               (click)="select(star - 0.5)"
-              class="absolute inset-y-0 left-0 w-1/2 cursor-pointer rounded-l-sm outline-none disabled:cursor-default"
+              class="absolute inset-y-0 left-0 w-1/2 cursor-pointer rounded-l-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-default"
             ></button>
             <button
               type="button"
@@ -82,7 +82,7 @@ import { cn } from '@/lib/utils';
               [disabled]="isDisabled() || readonly()"
               (mouseenter)="!readonly() && hovered.set(star)"
               (click)="select(star)"
-              class="absolute inset-y-0 right-0 w-1/2 cursor-pointer rounded-r-sm outline-none disabled:cursor-default"
+              class="absolute inset-y-0 right-0 w-1/2 cursor-pointer rounded-r-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-default"
             ></button>
           } @else {
             <button

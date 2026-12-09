@@ -106,6 +106,40 @@ export class BreadcrumbPageDirective {
 export class BreadcrumbSeparatorComponent {
   readonly class = input<string>('');
   protected readonly computedClass = computed(() =>
-    cn('inline-flex items-center [&>svg]:size-3.5', this.class())
+    cn('[&>svg]:size-3.5', this.class())
+  );
+}
+
+@Component({
+  selector: 'span[uiBreadcrumbEllipsis], ui-breadcrumb-ellipsis',
+  standalone: true,
+  template: `
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      class="size-4"
+    >
+      <circle cx="12" cy="12" r="1" />
+      <circle cx="19" cy="12" r="1" />
+      <circle cx="5" cy="12" r="1" />
+    </svg>
+    <span class="sr-only">More</span>
+  `,
+  host: {
+    'data-slot': 'breadcrumb-ellipsis',
+    role: 'presentation',
+    'aria-hidden': 'true',
+    '[class]': 'computedClass()',
+  },
+})
+export class BreadcrumbEllipsisComponent {
+  readonly class = input<string>('');
+  protected readonly computedClass = computed(() =>
+    cn('flex size-5 items-center justify-center [&>svg]:size-4', this.class())
   );
 }

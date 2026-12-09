@@ -21,6 +21,7 @@ export class FieldSetDirective {
   standalone: true,
   host: {
     'data-slot': 'field-legend',
+    '[attr.data-variant]': 'variant()',
     '[class]': 'computedClass()',
   },
 })
@@ -47,7 +48,7 @@ export class FieldLegendDirective {
 export class FieldGroupDirective {
   readonly class = input<string>('');
   protected readonly computedClass = computed(() =>
-    cn('group/field-group flex w-full flex-col gap-5', this.class())
+    cn('group/field-group @container/field-group flex w-full flex-col gap-5 data-[slot=checkbox-group]:gap-3 *:data-[slot=field-group]:gap-4', this.class())
   );
 }
 
@@ -63,19 +64,22 @@ export class FieldGroupDirective {
   },
 })
 export class FieldDirective {
-  readonly orientation = input<'vertical' | 'horizontal'>('vertical');
+  readonly orientation = input<'vertical' | 'horizontal' | 'responsive'>('vertical');
   readonly invalid = input<boolean>(false);
   readonly class = input<string>('');
 
-  protected readonly computedClass = computed(() =>
-    cn(
+  protected readonly computedClass = computed(() => {
+    const orientMap = {
+      vertical: 'flex-col *:w-full [&>.sr-only]:w-auto',
+      horizontal: 'flex-row items-center *:data-[slot=field-label]:flex-auto has-[>[data-slot=field-content]]:items-start has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:mt-px',
+      responsive: 'flex-col *:w-full [&>.sr-only]:w-auto @md/field-group:flex-row @md/field-group:items-center @md/field-group:*:w-auto @md/field-group:*:data-[slot=field-label]:flex-auto @md/field-group:has-[>[data-slot=field-content]]:items-start @md/field-group:has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:mt-px',
+    };
+    return cn(
       'group/field flex w-full gap-2 data-[invalid=true]:text-destructive',
-      this.orientation() === 'horizontal'
-        ? 'flex-row items-center justify-between'
-        : 'flex-col',
+      orientMap[this.orientation()],
       this.class()
-    )
-  );
+    );
+  });
 }
 
 @Directive({
@@ -108,7 +112,7 @@ export class FieldDescriptionDirective {
   readonly class = input<string>('');
   protected readonly computedClass = computed(() =>
     cn(
-      'text-left text-sm leading-normal font-normal text-muted-foreground',
+      'text-left text-sm leading-normal font-normal text-muted-foreground group-has-data-horizontal/field:text-balance [[data-variant=legend]+&]:-mt-1.5 last:mt-0 nth-last-2:-mt-1 [&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary',
       this.class()
     )
   );

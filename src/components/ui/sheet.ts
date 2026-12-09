@@ -30,15 +30,17 @@ import { cn } from '@/lib/utils';
         [class]="contentClass()"
       >
         <ng-content />
-        <button
-          type="button"
-          data-slot="sheet-close"
-          (click)="open.set(false)"
-          aria-label="Close"
-          class="absolute top-3 right-3 inline-flex size-7 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground cursor-pointer"
-        >
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="size-4"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-        </button>
+        @if (showCloseButton()) {
+          <button
+            type="button"
+            data-slot="sheet-close"
+            (click)="open.set(false)"
+            aria-label="Close"
+            class="absolute top-3 right-3 inline-flex size-7 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground cursor-pointer"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="size-4"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        }
       </div>
     </ng-template>
   `,
@@ -53,21 +55,22 @@ export class SheetComponent implements OnDestroy {
 
   readonly open = model<boolean>(false);
   readonly side = input<'top' | 'right' | 'bottom' | 'left'>('right');
+  readonly showCloseButton = input<boolean>(true);
   readonly class = input<string>('');
 
   protected readonly contentClass = computed(() => {
     const s = this.side();
     const sideClasses =
       s === 'right'
-        ? 'top-0 right-0 h-dvh w-full border-l animate-in slide-in-from-right duration-200'
+        ? 'inset-y-0 right-0 h-full w-3/4 border-l sm:max-w-sm animate-in slide-in-from-right duration-200'
         : s === 'left'
-          ? 'top-0 left-0 h-dvh w-full border-r animate-in slide-in-from-left duration-200'
+          ? 'inset-y-0 left-0 h-full w-3/4 border-r sm:max-w-sm animate-in slide-in-from-left duration-200'
           : s === 'top'
             ? 'inset-x-0 top-0 w-full h-auto border-b animate-in slide-in-from-top duration-200'
             : 'inset-x-0 bottom-0 w-full h-auto border-t animate-in slide-in-from-bottom duration-200';
 
     return cn(
-      'absolute flex min-h-0 flex-col gap-4 bg-popover bg-clip-padding p-4 text-sm text-popover-foreground shadow-lg outline-none overflow-hidden',
+      'fixed z-50 flex min-h-0 flex-col gap-4 bg-popover bg-clip-padding p-4 text-sm text-popover-foreground shadow-lg outline-none overflow-hidden',
       sideClasses,
       this.class()
     );

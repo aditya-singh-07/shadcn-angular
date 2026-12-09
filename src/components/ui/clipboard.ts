@@ -122,7 +122,7 @@ import { forwardRef } from '@angular/core';
 @Directive({ selector: '[uiClipboardLabel], ui-clipboard-label', standalone: true, host: { 'data-slot': 'clipboard-label', class: 'block text-sm font-medium data-[disabled]:opacity-50' } })
 export class ClipboardLabelDirective {}
 
-@Directive({ selector: '[uiClipboardControl], ui-clipboard-control', standalone: true, host: { 'data-slot': 'clipboard-control', class: 'flex items-center gap-1 rounded-lg border border-input px-2 py-1 has-[[data-slot=clipboard-input]:focus-visible]:border-ring has-[[data-slot=clipboard-input]:focus-visible]:ring-3 has-[[data-slot=clipboard-input]:focus-visible]:ring-ring/50' } })
+@Directive({ selector: '[uiClipboardControl], ui-clipboard-control', standalone: true, host: { 'data-slot': 'clipboard-control', class: 'flex h-8 items-center gap-1 rounded-lg border border-input px-2 py-1 dark:bg-input/30 has-[[data-slot=clipboard-input]:focus-visible]:border-ring has-[[data-slot=clipboard-input]:focus-visible]:ring-3 has-[[data-slot=clipboard-input]:focus-visible]:ring-ring/50' } })
 export class ClipboardControlDirective {}
 
 @Directive({ selector: 'input[uiClipboardInput], ui-clipboard-input', standalone: true, host: { 'data-slot': 'clipboard-input', class: 'min-w-0 flex-1 truncate bg-transparent font-mono text-xs text-muted-foreground outline-none' } })
@@ -140,7 +140,7 @@ export class ClipboardTriggerDirective {
   protected readonly ctx = inject(CLIPBOARD_CTX, { optional: true });
 }
 
-@Directive({ selector: '[uiClipboardIndicator], ui-clipboard-indicator', standalone: true, host: { 'data-slot': 'clipboard-indicator', '[attr.data-copied]': 'ctx?.copied() ? "" : null', class: 'inline-flex shrink-0 items-center gap-1.5 data-[copied]:animate-in data-[copied]:zoom-in-75' } })
+@Directive({ selector: '[uiClipboardIndicator], ui-clipboard-indicator', standalone: true, host: { 'data-slot': 'clipboard-indicator', '[attr.data-copied]': 'ctx?.copied() ? "" : null', class: 'inline-flex shrink-0 items-center gap-1.5 data-[copied]:text-primary data-[copied]:animate-in data-[copied]:zoom-in-75' } })
 export class ClipboardIndicatorDirective {
   protected readonly ctx = inject(CLIPBOARD_CTX, { optional: true });
 }

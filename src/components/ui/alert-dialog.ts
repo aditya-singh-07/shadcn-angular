@@ -49,7 +49,7 @@ export class AlertDialogComponent implements OnDestroy {
 
   protected readonly contentClass = computed(() =>
     cn(
-      'group/alert-dialog-content relative grid w-full max-w-[calc(100vw-2rem)] gap-4 rounded-xl bg-popover p-4 text-sm text-popover-foreground ring-1 ring-foreground/10 shadow-lg outline-none animate-in fade-in-0 zoom-in-95 duration-100 data-[size=sm]:max-w-xs data-[size=default]:sm:max-w-sm',
+      'group/alert-dialog-content relative grid w-full gap-4 rounded-xl bg-popover p-4 text-sm text-popover-foreground ring-1 ring-foreground/10 outline-none duration-100 data-[size=default]:max-w-xs data-[size=sm]:max-w-xs data-[size=default]:sm:max-w-sm data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 animate-in fade-in-0 zoom-in-95',
       this.class()
     )
   );
@@ -157,7 +157,10 @@ export class AlertDialogTitleDirective {
 export class AlertDialogDescriptionDirective {
   readonly class = input<string>('');
   protected readonly computedClass = computed(() =>
-    cn('text-sm text-balance text-muted-foreground md:text-pretty', this.class())
+    cn(
+      'text-sm text-balance text-muted-foreground md:text-pretty *:[a]:underline *:[a]:underline-offset-3 *:[a]:hover:text-foreground',
+      this.class()
+    )
   );
 }
 

@@ -21,16 +21,6 @@ import { cn } from '@/lib/utils';
   ],
   template: `
     <div class="relative flex w-full items-center select-none" [class.opacity-50]="isDisabled()">
-      <div class="relative h-1 w-full grow overflow-hidden rounded-full bg-muted">
-        <div
-          class="absolute h-full bg-primary"
-          [style.width.%]="percentage()"
-        ></div>
-      </div>
-      <div
-        class="pointer-events-none absolute block size-3 -translate-x-1/2 rounded-full border border-ring bg-white ring-ring/50 transition-[color,box-shadow] select-none hover:ring-3 focus-visible:ring-3"
-        [style.left.%]="percentage()"
-      ></div>
       <input
         type="range"
         [min]="min()"
@@ -39,9 +29,22 @@ import { cn } from '@/lib/utils';
         [value]="value()"
         [disabled]="isDisabled()"
         (input)="onInput($event)"
-        class="absolute inset-0 h-full w-full cursor-pointer opacity-0 disabled:cursor-not-allowed"
+        class="peer absolute inset-0 z-10 h-full w-full cursor-pointer opacity-0 disabled:cursor-not-allowed"
         [attr.aria-label]="ariaLabel()"
       />
+      <div data-slot="slider-track" class="relative h-1 w-full grow overflow-hidden rounded-full bg-muted select-none">
+        <div
+          data-slot="slider-range"
+          class="absolute h-full bg-primary select-none"
+          [style.width.%]="percentage()"
+        ></div>
+      </div>
+      <div
+        data-slot="slider-thumb"
+        class="pointer-events-none relative block size-3 shrink-0 -translate-x-1/2 rounded-full border border-ring bg-white ring-ring/50 transition-[color,box-shadow] select-none after:absolute after:-inset-2 peer-hover:ring-3 peer-focus-visible:ring-3"
+        style="position: absolute;"
+        [style.left.%]="percentage()"
+      ></div>
     </div>
   `,
   host: {
@@ -70,7 +73,7 @@ export class SliderComponent implements ControlValueAccessor {
   });
 
   protected readonly computedClass = computed(() =>
-    cn('relative flex w-full touch-none items-center select-none py-2', this.class())
+    cn('relative flex w-full touch-none items-center select-none', this.class())
   );
 
   onInput(event: Event): void {

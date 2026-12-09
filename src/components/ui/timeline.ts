@@ -23,7 +23,7 @@ export interface TimelineEntry {
             data-slot="timeline-item"
             [attr.data-last]="$index === items().length - 1 ? '' : null"
             [attr.data-horizontal]="orientation() === 'horizontal' ? '' : null"
-            class="group/timeline-item relative flex flex-col gap-0.5 rounded-sm ps-9 pb-8 outline-none last:pb-0 data-last:pb-0 data-horizontal:flex-1 data-horizontal:ps-0 data-horizontal:pe-6 data-horizontal:pt-9 data-horizontal:pb-0 data-horizontal:last:pe-0"
+            class="group/timeline-item relative flex flex-col gap-0.5 rounded-sm ps-9 pb-8 outline-none focus-visible:outline-ring/50 focus-visible:outline-2 focus-visible:outline-offset-4 last:pb-0 data-last:pb-0 data-horizontal:flex-1 data-horizontal:ps-0 data-horizontal:pe-6 data-horizontal:pt-9 data-horizontal:pb-0 data-horizontal:last:pe-0"
           >
             @if ($index < items().length - 1) {
               <div

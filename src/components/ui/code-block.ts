@@ -51,26 +51,25 @@ export function tokenizeCodeLine(line: string): CodeToken[] {
             type="button"
             (click)="wrap.set(!wrap())"
             [attr.aria-pressed]="wrap()"
-            class="inline-flex items-center rounded-md px-2 py-1 text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-foreground cursor-pointer"
+            class="inline-flex h-7 items-center justify-center rounded-md px-2 text-xs whitespace-nowrap text-muted-foreground transition-colors hover:bg-muted hover:text-foreground cursor-pointer"
           >
             {{ wrap() ? 'No wrap' : 'Wrap' }}
           </button>
-          <button
+            <button
             type="button"
             (click)="copy()"
-            class="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-foreground cursor-pointer"
+            [attr.aria-label]="copied() ? 'Copied' : 'Copy code'"
+            class="inline-flex size-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground cursor-pointer"
           >
             @if (copied()) {
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="size-3.5 text-success"><path d="M20 6 9 17l-5-5"/></svg>
-              <span>Copied</span>
             } @else {
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="size-3.5"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-              <span>Copy</span>
             }
           </button>
         </div>
       </div>
-      <div class="overflow-x-auto p-3 font-mono text-xs leading-relaxed">
+      <div class="overflow-x-auto p-3 font-mono text-[0.8125rem] leading-[1.5rem]">
         @for (tokens of tokenizedLines(); track $index) {
           <div class="flex gap-4">
             @if (showLineNumbers()) {
@@ -78,7 +77,7 @@ export function tokenizeCodeLine(line: string): CodeToken[] {
                 {{ $index + 1 }}
               </span>
             }
-            <span [class]="wrap() ? 'whitespace-pre-wrap break-all' : 'whitespace-pre'">
+            <span [class]="wrap() ? 'min-w-0 flex-1 whitespace-pre-wrap break-words' : 'whitespace-pre'">
               @for (tok of tokens; track $index) {
                 <span [class]="tok.className">{{ tok.text }}</span>
               }

@@ -1,4 +1,7 @@
-import { Component, computed, input, output, signal } from '@angular/core';
+import { Component, OnDestroy, TemplateRef, ViewChild, ViewContainerRef, computed, effect, inject, input, model, output, signal } from '@angular/core';
+import { Overlay, OverlayRef } from '@angular/cdk/overlay';
+import { TemplatePortal } from '@angular/cdk/portal';
+import { A11yModule } from '@angular/cdk/a11y';
 import { cn } from '@/lib/utils';
 
 export interface CommandItem {
@@ -93,7 +96,7 @@ export class CommandComponent {
 
   protected readonly computedClass = computed(() =>
     cn(
-      'flex size-full flex-col overflow-hidden rounded-xl border bg-popover p-1 text-popover-foreground shadow-sm',
+      'flex size-full flex-col overflow-hidden rounded-xl! bg-popover p-1 text-popover-foreground',
       this.class()
     )
   );
@@ -191,4 +194,74 @@ export class CommandShortcutDirective {
   protected readonly computedClass = computed(() =>
     cn('ml-auto text-xs tracking-widest text-muted-foreground group-data-selected/command-item:text-foreground', this.class()),
   );
+}
+
+@Component({
+  selector: 'ui-command-dialog',
+  standalone: true,
+  imports: [A11yModule],
+  template: `
+    <ng-template #cmdDialogTpl>
+      <div
+        data-slot="command-dialog"
+        role="dialog"
+        aria-modal="true"
+        cdkTrapFocus
+        cdkTrapFocusAutoCapture
+        [class]="computedClass()"
+      >
+        <ng-content />
+      </div>
+    </ng-template>
+  `,
+})
+export class CommandDialogComponent implements OnDestroy {
+  @ViewChild('cmdDialogTpl', { static: true }) cmdDialogTpl!: TemplateRef<unknown>;
+
+  private readonly overlay = inject(Overlay);
+  private readonly vcr = inject(ViewContainerRef);
+  private overlayRef: OverlayRef | null = null;
+
+  readonly open = model<boolean>(false);
+  readonly class = input<string>('');
+
+  protected readonly computedClass = computed(() =>
+    cn(
+      'relative grid w-full max-w-lg overflow-hidden rounded-xl bg-popover p-0 text-popover-foreground ring-1 ring-foreground/10 shadow-lg outline-none animate-in fade-in-0 zoom-in-95 duration-100',
+      this.class(),
+    ),
+  );
+
+  constructor() {
+    effect(() => {
+      if (this.open()) this.attach();
+      else this.detach();
+    });
+  }
+
+  private attach(): void {
+    if (this.overlayRef) return;
+    this.overlayRef = this.overlay.create({
+      hasBackdrop: true,
+      backdropClass: ['fixed', 'inset-0', 'bg-black/10', 'supports-backdrop-filter:backdrop-blur-xs', 'animate-in', 'fade-in-0', 'duration-100'],
+      width: 'calc(100vw - 2rem)',
+      maxWidth: '32rem',
+      positionStrategy: this.overlay.position().global().centerHorizontally().centerVertically(),
+      scrollStrategy: this.overlay.scrollStrategies.block(),
+    });
+    this.overlayRef.backdropClick().subscribe(() => this.open.set(false));
+    this.overlayRef.keydownEvents().subscribe((ev) => {
+      if (ev.key === 'Escape') this.open.set(false);
+    });
+    this.overlayRef.attach(new TemplatePortal(this.cmdDialogTpl, this.vcr));
+  }
+
+  private detach(): void {
+    this.overlayRef?.dispose();
+    this.overlayRef = null;
+  }
+
+  ngOnDestroy(): void {
+    this.detach();
+  }
 }

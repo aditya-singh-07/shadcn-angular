@@ -14,7 +14,7 @@ export class EmptyDirective {
   readonly class = input<string>('');
   protected readonly computedClass = computed(() =>
     cn(
-      'flex w-full min-w-0 flex-1 flex-col items-center justify-center gap-4 rounded-xl border border-dashed p-6 text-center text-balance md:p-12',
+      'flex w-full min-w-0 flex-1 flex-col items-center justify-center gap-4 rounded-xl border-dashed p-6 text-center text-balance',
       this.class()
     )
   );
@@ -41,7 +41,7 @@ export const emptyMediaVariants = cva(
     variants: {
       variant: {
         default: 'bg-transparent',
-        icon: "flex size-10 shrink-0 items-center justify-center rounded-lg bg-muted text-foreground [&_svg:not([class*='size-'])]:size-5",
+        icon: "flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted text-foreground [&_svg:not([class*='size-'])]:size-4",
       },
     },
     defaultVariants: {
@@ -56,7 +56,8 @@ export type EmptyMediaVariants = VariantProps<typeof emptyMediaVariants>;
   selector: 'ui-empty-media, [uiEmptyMedia]',
   standalone: true,
   host: {
-    'data-slot': 'empty-media',
+    'data-slot': 'empty-icon',
+    '[attr.data-variant]': 'variant()',
     '[class]': 'computedClass()',
   },
 })
@@ -79,7 +80,7 @@ export class EmptyMediaDirective {
 export class EmptyTitleDirective {
   readonly class = input<string>('');
   protected readonly computedClass = computed(() =>
-    cn('text-lg font-medium tracking-tight', this.class())
+    cn('font-heading text-sm font-medium tracking-tight', this.class())
   );
 }
 
@@ -113,7 +114,7 @@ export class EmptyContentDirective {
   readonly class = input<string>('');
   protected readonly computedClass = computed(() =>
     cn(
-      'flex w-full max-w-sm min-w-0 flex-col items-center gap-4 text-sm text-balance',
+      'flex w-full max-w-sm min-w-0 flex-col items-center gap-2.5 text-sm text-balance',
       this.class()
     )
   );

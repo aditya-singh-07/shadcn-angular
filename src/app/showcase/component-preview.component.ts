@@ -1,6 +1,7 @@
 import { Component, inject, input, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import type { CatalogItem } from './catalog';
+import type { ImageCrop } from '@/components/ui';
 import { KanbanDemoComponent } from './kanban-demo.component';
 import {
   AccordionContentComponent,
@@ -14,6 +15,10 @@ import {
   AlertTitleDirective,
   AnimatedBeamComponent,
   AttachmentComponent,
+  AttachmentMediaComponent,
+  AttachmentContentDirective,
+  AttachmentTitleDirective,
+  AttachmentDescriptionDirective,
   AttachmentsDirective,
   AutocompleteComponent,
   ChartComponent,
@@ -26,11 +31,19 @@ import {
   FormLabelDirective,
   FormMessageDirective,
   ImageCropperComponent,
+  ImageCropperViewportComponent,
+  ImageCropperImageComponent,
+  ImageCropperSelectionComponent,
+  ImageCropperGridComponent,
+  ImageCropperHandlesComponent,
   ImagePopupComponent,
+  ImagePopupTriggerComponent,
+  ImagePopupContentComponent,
   KanbanComponent,
   MapComponent,
   MarkerComponent,
   MaskInputComponent,
+  MasonryComponent,
   MasonryDirective,
   MentionComponent,
   MessageScrollerComponent,
@@ -51,11 +64,30 @@ import {
   TiltComponent,
   TourComponent,
   TraceComponent,
+  TraceLineComponent,
+  TraceTitleDirective,
+  TraceDescriptionDirective,
+  TraceCollapsibleComponent,
+  TraceCollapsibleTriggerComponent,
+  TraceCollapsibleContentComponent,
   VideoPlayerComponent,
+  VideoPlayerVideoComponent,
+  VideoPlayerDefaultOverlaysComponent,
+  VideoPlayerControlsComponent,
+  VideoPlayerSeekComponent,
+  VideoPlayerControlBarComponent,
+  VideoPlayerPlayButtonComponent,
+  VideoPlayerVolumeComponent,
+  VideoPlayerTimeDisplayComponent,
+  VideoPlayerSpacerDirective,
+  VideoPlayerSettingsComponent,
+  VideoPlayerPipButtonComponent,
+  VideoPlayerFullscreenButtonComponent,
   AspectRatioComponent,
   AvatarBadgeDirective,
   AvatarDirective,
   AvatarFallbackDirective,
+  AvatarImageDirective,
   AvatarGroupCountComponent,
   AvatarGroupDirective,
   BadgeDirective,
@@ -102,6 +134,10 @@ import {
   DialogTitleDirective,
   DividerComponent,
   DrawerComponent,
+  DrawerHeaderDirective,
+  DrawerTitleDirective,
+  DrawerDescriptionDirective,
+  DrawerFooterDirective,
   DropdownMenuComponent,
   DropdownMenuItemDirective,
   DropdownMenuLabelDirective,
@@ -114,10 +150,12 @@ import {
   EmptyTitleDirective,
   FieldDescriptionDirective,
   FieldDirective,
+  FieldGroupDirective,
   FieldErrorDirective,
   FieldLabelDirective,
   HoverCardComponent,
   IndicatorComponent,
+  IndicatorBadgeComponent,
   InputDirective,
   InputGroupAddonDirective,
   InputGroupDirective,
@@ -134,9 +172,17 @@ import {
   KbdGroupDirective,
   LabelDirective,
   MarqueeComponent,
-  MenubarDirective,
-  MenubarTriggerComponent,
+  MarqueeContentComponent,
+  MarqueeItemComponent,
+  MarqueeEdgeComponent,
+  MenubarComponent,
+  MenubarMenuComponent,
+  MenubarTriggerDirective,
+  MenubarContentDirective,
+  MenubarItemDirective,
   MessageComponent,
+  NativeSelectComponent,
+  NativeSelectOptionComponent,
   NativeSelectDirective,
   NumberInputComponent,
   PaginationContentDirective,
@@ -148,6 +194,8 @@ import {
   PasswordInputComponent,
   PopoverComponent,
   ProgressComponent,
+  ProgressLabelComponent,
+  ProgressValueComponent,
   PromptInputComponent,
   RadioGroupDirective,
   RadioGroupItemComponent,
@@ -205,6 +253,10 @@ import {
     AlertTitleDirective,
   AnimatedBeamComponent,
   AttachmentComponent,
+  AttachmentMediaComponent,
+  AttachmentContentDirective,
+  AttachmentTitleDirective,
+  AttachmentDescriptionDirective,
   AttachmentsDirective,
   AutocompleteComponent,
   ChartComponent,
@@ -217,11 +269,19 @@ import {
   FormLabelDirective,
   FormMessageDirective,
   ImageCropperComponent,
+  ImageCropperViewportComponent,
+  ImageCropperImageComponent,
+  ImageCropperSelectionComponent,
+  ImageCropperGridComponent,
+  ImageCropperHandlesComponent,
   ImagePopupComponent,
+  ImagePopupTriggerComponent,
+  ImagePopupContentComponent,
   KanbanComponent,
   MapComponent,
   MarkerComponent,
   MaskInputComponent,
+  MasonryComponent,
   MasonryDirective,
   MentionComponent,
   MessageScrollerComponent,
@@ -242,17 +302,40 @@ import {
   TiltComponent,
   TourComponent,
   TraceComponent,
+  TraceLineComponent,
+  TraceTitleDirective,
+  TraceDescriptionDirective,
+  TraceCollapsibleComponent,
+  TraceCollapsibleTriggerComponent,
+  TraceCollapsibleContentComponent,
   VideoPlayerComponent,
+  VideoPlayerVideoComponent,
+  VideoPlayerDefaultOverlaysComponent,
+  VideoPlayerControlsComponent,
+  VideoPlayerSeekComponent,
+  VideoPlayerControlBarComponent,
+  VideoPlayerPlayButtonComponent,
+  VideoPlayerVolumeComponent,
+  VideoPlayerTimeDisplayComponent,
+  VideoPlayerSpacerDirective,
+  VideoPlayerSettingsComponent,
+  VideoPlayerPipButtonComponent,
+  VideoPlayerFullscreenButtonComponent,
     AlertDescriptionDirective,
     AlertActionDirective,
     AlertDialogComponent,
     AnimatedBeamComponent,
     AspectRatioComponent,
     AttachmentComponent,
+  AttachmentMediaComponent,
+  AttachmentContentDirective,
+  AttachmentTitleDirective,
+  AttachmentDescriptionDirective,
     AttachmentsDirective,
     AutocompleteComponent,
     AvatarDirective,
     AvatarFallbackDirective,
+  AvatarImageDirective,
     AvatarBadgeDirective,
     AvatarGroupDirective,
     AvatarGroupCountComponent,
@@ -304,6 +387,10 @@ import {
     DirectionDirective,
     DividerComponent,
     DrawerComponent,
+  DrawerHeaderDirective,
+  DrawerTitleDirective,
+  DrawerDescriptionDirective,
+  DrawerFooterDirective,
     DropdownMenuComponent,
     DropdownMenuItemDirective,
     DropdownMenuLabelDirective,
@@ -315,6 +402,7 @@ import {
     EmptyDescriptionDirective,
     EmptyContentDirective,
     FieldDirective,
+  FieldGroupDirective,
     FieldLabelDirective,
     FieldDescriptionDirective,
     FieldErrorDirective,
@@ -324,8 +412,14 @@ import {
     FormMessageDirective,
     HoverCardComponent,
     ImageCropperComponent,
+    ImageCropperViewportComponent,
+    ImageCropperImageComponent,
+    ImageCropperSelectionComponent,
+    ImageCropperGridComponent,
+    ImageCropperHandlesComponent,
     ImagePopupComponent,
     IndicatorComponent,
+  IndicatorBadgeComponent,
     InputDirective,
     InputGroupDirective,
     InputGroupAddonDirective,
@@ -345,14 +439,22 @@ import {
     MapComponent,
     MarkerComponent,
     MarqueeComponent,
+  MarqueeContentComponent,
+  MarqueeItemComponent,
+  MarqueeEdgeComponent,
     MaskInputComponent,
     MasonryDirective,
     MentionComponent,
-    MenubarDirective,
-    MenubarTriggerComponent,
+    MenubarComponent,
+    MenubarMenuComponent,
+    MenubarTriggerDirective,
+    MenubarContentDirective,
+    MenubarItemDirective,
     MessageComponent,
     MessageScrollerComponent,
-    NativeSelectDirective,
+    NativeSelectComponent,
+  NativeSelectOptionComponent,
+  NativeSelectDirective,
     NavigationMenuComponent,
     NumberInputComponent,
     PaginationDirective,
@@ -364,6 +466,8 @@ import {
     PasswordInputComponent,
     PopoverComponent,
     ProgressComponent,
+  ProgressLabelComponent,
+  ProgressValueComponent,
     PromptInputComponent,
     QrCodeComponent,
     QuestionnaireComponent,
@@ -418,8 +522,26 @@ import {
     TooltipDirective,
     TourComponent,
     TraceComponent,
+  TraceLineComponent,
+  TraceTitleDirective,
+  TraceDescriptionDirective,
+  TraceCollapsibleComponent,
+  TraceCollapsibleTriggerComponent,
+  TraceCollapsibleContentComponent,
     TreeComponent,
     VideoPlayerComponent,
+  VideoPlayerVideoComponent,
+  VideoPlayerDefaultOverlaysComponent,
+  VideoPlayerControlsComponent,
+  VideoPlayerSeekComponent,
+  VideoPlayerControlBarComponent,
+  VideoPlayerPlayButtonComponent,
+  VideoPlayerVolumeComponent,
+  VideoPlayerTimeDisplayComponent,
+  VideoPlayerSpacerDirective,
+  VideoPlayerSettingsComponent,
+  VideoPlayerPipButtonComponent,
+  VideoPlayerFullscreenButtonComponent,
   ],
   template: `
     <ui-card class="h-full">
@@ -656,12 +778,12 @@ import {
 
           @case ('dropdown-menu') {
             <ui-dropdown-menu>
-              <button uiDropdownMenuTrigger uiButton variant="outline">Open Menu</button>
-              <ui-dropdown-menu-label>Account</ui-dropdown-menu-label>
+              <button uiDropdownMenuTrigger uiButton variant="outline">Open menu</button>
+              <ui-dropdown-menu-label>My account</ui-dropdown-menu-label>
               <ui-dropdown-menu-separator />
               <button uiDropdownMenuItem (click)="toast.show('Profile selected')">Profile</button>
-              <button uiDropdownMenuItem (click)="toast.show('Settings selected')">Settings</button>
-              <button uiDropdownMenuItem variant="destructive">Log out</button>
+              <button uiDropdownMenuItem (click)="toast.show('Billing selected')">Billing</button>
+              <button uiDropdownMenuItem (click)="toast.show('Signed out')">Sign out</button>
             </ui-dropdown-menu>
           }
 
@@ -681,20 +803,34 @@ import {
           }
 
           @case ('field') {
-            <ui-field>
-              <label uiFieldLabel>Username</label>
-              <input uiInput placeholder="aditya" />
-              <p uiFieldDescription>Public display handle.</p>
-              <ui-field-error>Example validation message slot.</ui-field-error>
-            </ui-field>
+            <ui-field-group class="max-w-sm">
+              <ui-field>
+                <label uiFieldLabel for="field-username">Username</label>
+                <input uiInput id="field-username" placeholder="shadcn" />
+                <p uiFieldDescription>Your public display name.</p>
+              </ui-field>
+            </ui-field-group>
           }
 
           @case ('indicator') {
-            <div class="flex flex-wrap gap-4">
-              <ui-indicator variant="success" label="Online" />
-              <ui-indicator variant="warning" label="Degraded" />
-              <ui-indicator variant="destructive" label="Offline" [ping]="false" />
-              <ui-indicator variant="info" label="Syncing" />
+            <div class="flex items-center gap-8">
+              <ui-indicator shape="circle">
+                <ui-avatar size="lg">
+                  <img uiAvatarImage src="https://i.pravatar.cc/150?img=12" alt="Ethan Brooks" />
+                  <span uiAvatarFallback>EB</span>
+                </ui-avatar>
+                <ui-indicator-badge [count]="3" label="3 unread messages" />
+              </ui-indicator>
+              <ui-indicator>
+                <button uiButton variant="outline" size="icon" aria-label="Notifications, 8 unread">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="size-4" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                </button>
+                <ui-indicator-badge [count]="8" />
+              </ui-indicator>
+              <ui-indicator>
+                <button uiButton variant="outline">Inbox</button>
+                <ui-indicator-badge [dot]="true" label="New activity" />
+              </ui-indicator>
             </div>
           }
 
@@ -751,24 +887,31 @@ import {
           }
 
           @case ('marquee') {
-            <ui-marquee class="rounded-lg border py-2">
-              <span uiBadge variant="secondary">Angular 18</span>
-              <span uiBadge variant="secondary">Tailwind v4</span>
-              <span uiBadge variant="secondary">OKLCH</span>
-              <span uiBadge variant="secondary">Signals</span>
-              <span uiBadge variant="secondary">CDK Overlay</span>
-              <span uiBadge variant="secondary">Angular 18</span>
-              <span uiBadge variant="secondary">Tailwind v4</span>
-              <span uiBadge variant="secondary">OKLCH</span>
+            <ui-marquee aria-label="Product features" [pauseOnHover]="true" [pauseOnKeyboard]="true">
+              <ui-marquee-content>
+                @for (feature of marqueeFeatures; track feature.title) {
+                  <ui-marquee-item>
+                    <div class="bg-card text-card-foreground flex w-64 flex-col gap-1 rounded-lg border p-4 shadow-xs">
+                      <p class="text-sm font-medium">{{ feature.title }}</p>
+                      <p class="text-muted-foreground line-clamp-2 text-sm">{{ feature.description }}</p>
+                    </div>
+                  </ui-marquee-item>
+                }
+              </ui-marquee-content>
+              <ui-marquee-edge side="left" />
+              <ui-marquee-edge side="right" />
             </ui-marquee>
           }
 
           @case ('native-select') {
-            <select uiNativeSelect>
-              <option value="ng18">Angular 18</option>
-              <option value="next16">Next.js 16</option>
-              <option value="svelte">SvelteKit</option>
-            </select>
+            <div class="w-full max-w-xs *:data-[slot=native-select-wrapper]:w-full">
+              <ui-native-select>
+                <option uiNativeSelectOption value="todo">Todo</option>
+                <option uiNativeSelectOption value="in-progress">In Progress</option>
+                <option uiNativeSelectOption value="done">Done</option>
+                <option uiNativeSelectOption value="cancelled">Cancelled</option>
+              </ui-native-select>
+            </div>
           }
 
           @case ('number-input') {
@@ -802,14 +945,18 @@ import {
           }
 
           @case ('progress') {
-            <div class="space-y-2">
-              <ui-progress [value]="sliderVal()" />
-              <div class="text-xs text-muted-foreground">{{ sliderVal() }}% complete</div>
-            </div>
+            <ui-progress [value]="62" class="max-w-sm">
+              <ui-progress-label>Uploading</ui-progress-label>
+              <ui-progress-value />
+            </ui-progress>
           }
 
           @case ('prompt-input') {
-            <ui-prompt-input (submit)="toast.show('Prompt submitted: ' + $event)" />
+            <ui-prompt-input class="max-w-lg" (submit)="toast.show('Prompt submitted: ' + $event)">
+              <span slot="hint" class="flex items-center gap-1.5">
+                <kbd uiKbd>Enter</kbd> to send, <kbd uiKbd>Shift + Enter</kbd> for a new line
+              </span>
+            </ui-prompt-input>
           }
 
           @case ('radio-group') {
@@ -1017,17 +1164,17 @@ import {
           }
 
           @case ('resizable') {
-            <ui-resizable class="h-32">
-              <div slot="start" class="flex h-full items-center justify-center p-3 text-xs text-muted-foreground">Left Panel</div>
-              <div slot="end" class="flex h-full items-center justify-center p-3 text-xs text-muted-foreground">Right Panel</div>
+            <ui-resizable [withHandle]="true" class="min-h-32 max-w-lg rounded-xl border border-border">
+              <div slot="start" class="flex h-full items-center justify-center bg-muted/40 p-4 text-sm">Panel A</div>
+              <div slot="end" class="flex h-full items-center justify-center p-4 text-sm text-muted-foreground">Panel B</div>
             </ui-resizable>
           }
 
           @case ('scroll-area') {
-            <ui-scroll-area class="h-32 w-full rounded-lg border p-3">
-              <div class="space-y-2 text-xs">
-                @for (n of [1, 2, 3, 4, 5, 6, 7, 8]; track n) {
-                  <div class="border-b pb-1.5">Scrollable item #{{ n }}</div>
+            <ui-scroll-area class="h-32 w-full max-w-sm rounded-xl border border-border p-3">
+              <div class="space-y-2 pr-3 text-sm text-muted-foreground">
+                @for (n of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]; track n) {
+                  <p>Scrollable line {{ n }}</p>
                 }
               </div>
             </ui-scroll-area>
@@ -1046,9 +1193,9 @@ import {
           }
 
           @case ('range-slider') {
-            <div class="space-y-1">
-              <ui-range-slider [(value)]="rangeSliderVal" />
-              <div class="text-xs text-muted-foreground">Range: {{ rangeSliderVal()[0] }} – {{ rangeSliderVal()[1] }}</div>
+            <div class="w-full max-w-sm space-y-4">
+              <ui-range-slider [value]="40" label="Brightness" />
+              <ui-range-slider [(value)]="rangeSliderVal" label="Range" />
             </div>
           }
 
@@ -1068,15 +1215,14 @@ import {
           }
 
           @case ('drawer') {
-            <button uiButton variant="outline" (click)="drawerOpen.set(true)">Open Drawer</button>
+            <button uiButton variant="outline" (click)="drawerOpen.set(true)">Open drawer</button>
             <ui-drawer [(open)]="drawerOpen" direction="bottom">
-              <ui-dialog-header>
-                <ui-dialog-title>Move Goal</ui-dialog-title>
-                <ui-dialog-description>Set your daily activity goal.</ui-dialog-description>
-              </ui-dialog-header>
-              <div class="flex justify-end gap-2">
-                <button uiButton variant="outline" (click)="drawerOpen.set(false)">Cancel</button>
-                <button uiButton (click)="drawerOpen.set(false)">Submit</button>
+              <div uiDrawerHeader>
+                <h3 uiDrawerTitle>Move goal</h3>
+                <p uiDrawerDescription class="text-muted-foreground">Drag the slider to set a daily target.</p>
+              </div>
+              <div uiDrawerFooter>
+                <button uiButton class="w-full" (click)="drawerOpen.set(false)">Submit</button>
               </div>
             </ui-drawer>
           }
@@ -1093,9 +1239,20 @@ import {
 
           @case ('menubar') {
             <ui-menubar>
-              <button uiMenubarTrigger>File</button>
-              <button uiMenubarTrigger>Edit</button>
-              <button uiMenubarTrigger>View</button>
+              <ui-menubar-menu>
+                <button uiMenubarTrigger>File</button>
+                <div uiMenubarContent>
+                  <button uiMenubarItem>New tab</button>
+                  <button uiMenubarItem>New window</button>
+                </div>
+              </ui-menubar-menu>
+              <ui-menubar-menu>
+                <button uiMenubarTrigger>Edit</button>
+                <div uiMenubarContent>
+                  <button uiMenubarItem>Undo</button>
+                  <button uiMenubarItem>Redo</button>
+                </div>
+              </ui-menubar-menu>
             </ui-menubar>
           }
 
@@ -1107,10 +1264,21 @@ import {
           }
 
           @case ('shine-border') {
-            <ui-shine-border variant="beam" [glow]="true">
-              <div class="text-sm font-medium">Shine Border Card</div>
-              <p class="text-xs text-muted-foreground">Animated conic-gradient border highlight.</p>
-            </ui-shine-border>
+            <ui-card class="relative w-full max-w-sm">
+              <ui-shine-border [overlay]="true" />
+              <ui-card-header>
+                <ui-card-title>Upgrade to Pro</ui-card-title>
+                <ui-card-description>
+                  Unlock unlimited projects, priority support and advanced analytics.
+                </ui-card-description>
+              </ui-card-header>
+              <ui-card-footer>
+                <button uiButton class="w-full">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="size-4" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
+                  Upgrade now
+                </button>
+              </ui-card-footer>
+            </ui-card>
           }
 
           @case ('suggestion') {
@@ -1123,24 +1291,41 @@ import {
 
           @case ('animated-beam') {
             <ui-animated-beam>
-              <span slot="from">AI</span>
-              <span slot="to">UI</span>
+              <span slot="from" class="flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="size-6" aria-hidden="true"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"/></svg>
+              </span>
+              <span slot="to" class="flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="size-6" aria-hidden="true"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>
+              </span>
             </ui-animated-beam>
           }
 
           @case ('attachment') {
-            <ui-attachment name="specification.pdf" size="1.2 MB" (remove)="toast.show('Removed attachment')" />
+            <ui-attachment class="max-w-sm">
+              <ui-attachment-media />
+              <div uiAttachmentContent>
+                <div uiAttachmentTitle>Design spec.pdf</div>
+                <div uiAttachmentDescription>2.4 MB · Uploaded just now</div>
+              </div>
+            </ui-attachment>
           }
 
           @case ('attachments') {
-            <ui-attachments>
+            <ui-attachments variant="inline">
               <ui-attachment name="design-tokens.json" size="14 KB" (remove)="toast.show('Removed attachment')" />
               <ui-attachment name="schema.ts" size="3.2 KB" (remove)="toast.show('Removed attachment')" />
             </ui-attachments>
           }
 
           @case ('autocomplete') {
-            <ui-autocomplete [suggestions]="['Angular', 'Tailwind CSS', 'TypeScript', 'RxJS']" [(value)]="autoVal" />
+            <ui-autocomplete
+              [suggestions]="['Feature', 'Fix', 'Bug', 'Documentation', 'Performance', 'Refactor', 'UI', 'Accessibility']"
+              [(value)]="autoVal"
+              placeholder="Search items"
+              [showClear]="true"
+              [showTrigger]="true"
+              class="max-w-xs"
+            />
           }
 
           @case ('chart') {
@@ -1155,7 +1340,17 @@ import {
           }
 
           @case ('confetti-cannon') {
-            <ui-confetti-cannon>Celebrate 🎉</ui-confetti-cannon>
+            <div class="flex flex-wrap items-center gap-2">
+              <ui-confetti-cannon preset="burst">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="size-4" aria-hidden="true"><path d="M5.8 11.3 2 22l10.7-3.79"/><path d="M4 3h.01"/><path d="M22 8h.01"/><path d="M15 2h.01"/><path d="M22 20h.01"/><path d="m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10"/><path d="m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11c-.11.7-.72 1.22-1.43 1.22H17"/><path d="m11 2 .33.82c.34.86-.2 1.82-1.11 1.98C9.52 4.9 9 5.52 9 6.23V7"/><path d="M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z"/></svg>
+                Celebrate
+              </ui-confetti-cannon>
+              <ui-confetti-cannon preset="realistic" variant="outline" size="sm">Realistic</ui-confetti-cannon>
+              <ui-confetti-cannon preset="side-cannons" variant="outline" size="sm">Side Cannons</ui-confetti-cannon>
+              <ui-confetti-cannon preset="school-pride" variant="outline" size="sm">School Pride</ui-confetti-cannon>
+              <ui-confetti-cannon preset="fireworks" variant="outline" size="sm">Fireworks</ui-confetti-cannon>
+              <ui-confetti-cannon preset="stars" variant="outline" size="sm">Stars</ui-confetti-cannon>
+            </div>
           }
 
           @case ('conversation') {
@@ -1181,12 +1376,34 @@ import {
           }
 
           @case ('image-cropper') {
-            <ui-image-cropper />
+            <div class="flex w-full max-w-md flex-col gap-2">
+              <ui-image-cropper
+                aria-label="Cover photo"
+                src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=80&auto=format&fit=crop"
+                (cropChange)="crop.set($event)"
+              >
+                <ui-image-cropper-viewport>
+                  <ui-image-cropper-image alt="Mountain range above the clouds" />
+                  <ui-image-cropper-selection>
+                    <ui-image-cropper-grid />
+                  </ui-image-cropper-selection>
+                  <ui-image-cropper-handles />
+                </ui-image-cropper-viewport>
+              </ui-image-cropper>
+              <p class="text-muted-foreground text-sm tabular-nums">
+                @if (crop(); as c) {
+                  {{ Math.round(c.width) }} x {{ Math.round(c.height) }} px at {{ Math.round(c.x) }}, {{ Math.round(c.y) }}
+                } @else {
+                  Loading image...
+                }
+              </p>
+            </div>
           }
 
           @case ('image-popup') {
-            <ui-image-popup alt="Design System Preview">
-              <div class="flex h-20 w-36 items-center justify-center bg-muted text-xs">Click to zoom</div>
+            <ui-image-popup [images]="popupImages">
+              <ui-image-popup-trigger class="aspect-3/2 w-full max-w-sm" />
+              <ui-image-popup-content />
             </ui-image-popup>
           }
 
@@ -1212,16 +1429,30 @@ import {
           }
 
           @case ('masonry') {
-            <div uiMasonry [columns]="3">
-              <div class="rounded-lg border bg-muted/40 p-3 text-xs">Tile 1</div>
-              <div class="rounded-lg border bg-muted/40 p-3 py-6 text-xs">Tile 2 (tall)</div>
-              <div class="rounded-lg border bg-muted/40 p-3 text-xs">Tile 3</div>
-              <div class="rounded-lg border bg-muted/40 p-3 py-5 text-xs">Tile 4</div>
-            </div>
+            <ui-masonry
+              aria-label="Landscape photos"
+              [columns]="masonryColumns"
+              [gap]="12"
+              class="max-w-3xl"
+            >
+              @for (photo of masonryPhotos; track photo.id) {
+                <img
+                  [src]="'https://images.unsplash.com/photo-' + photo.id + '?w=' + photo.width + '&h=' + photo.height + '&fit=crop&q=80'"
+                  [alt]="photo.alt"
+                  [attr.width]="photo.width"
+                  [attr.height]="photo.height"
+                  loading="lazy"
+                  class="bg-muted h-auto w-full rounded-lg"
+                />
+              }
+            </ui-masonry>
           }
 
           @case ('mention') {
-            <ui-mention [(value)]="mentionVal" />
+            <div class="flex w-full max-w-sm flex-col gap-2">
+              <label uiLabel for="mention-demo">Message</label>
+              <ui-mention inputId="mention-demo" [(value)]="mentionVal" />
+            </div>
           }
 
           @case ('message-scroller') {
@@ -1237,7 +1468,7 @@ import {
           }
 
           @case ('qr-code') {
-            <ui-qr-code value="https://angular.dev" [size]="112" />
+            <ui-qr-code value="https://shadcnuikit.com" [size]="180" />
           }
 
           @case ('questionnaire') {
@@ -1259,10 +1490,21 @@ import {
           }
 
           @case ('scroll-shadow') {
-            <ui-scroll-shadow class="h-28 rounded-lg border p-3 text-xs space-y-2">
-              @for (n of [1, 2, 3, 4, 5, 6]; track n) {
-                <div class="border-b pb-1">Scrollable shadow line #{{ n }}</div>
-              }
+            <ui-scroll-shadow
+              aria-label="Release notes"
+              class="h-72 w-full max-w-sm rounded-xl border bg-card"
+            >
+              <div class="flex flex-col gap-4 p-4">
+                @for (release of scrollShadowReleases; track release.version) {
+                  <div class="flex flex-col gap-1">
+                    <div class="flex items-baseline justify-between gap-2">
+                      <span class="text-sm font-medium">{{ release.version }}</span>
+                      <span class="text-xs text-muted-foreground">{{ release.date }}</span>
+                    </div>
+                    <p class="text-sm text-muted-foreground">{{ release.note }}</p>
+                  </div>
+                }
+              </div>
             </ui-scroll-shadow>
           }
 
@@ -1280,7 +1522,10 @@ import {
           }
 
           @case ('sortable') {
-            <ui-sortable [(items)]="sortableItems" />
+            <div class="w-full max-w-sm">
+              <p class="mb-3 text-sm font-medium">Roadmap priorities</p>
+              <ui-sortable [(items)]="sortableItems" />
+            </div>
           }
 
           @case ('streaming-code') {
@@ -1324,11 +1569,44 @@ import {
           }
 
           @case ('trace') {
-            <ui-trace [spans]="traceSpans" />
+            <ui-trace class="max-w-md">
+              <ui-trace-line status="running">
+                <span uiTraceTitle>Fetching context</span>
+                <span uiTraceDescription>240ms</span>
+              </ui-trace-line>
+              <ui-trace-collapsible>
+                <ui-trace-collapsible-trigger>
+                  <ui-trace-line status="pending">
+                    <span uiTraceTitle>Rendered response</span>
+                  </ui-trace-line>
+                </ui-trace-collapsible-trigger>
+                <ui-trace-collapsible-content>
+                  Expanded trace details for the selected step.
+                </ui-trace-collapsible-content>
+              </ui-trace-collapsible>
+            </ui-trace>
           }
 
           @case ('video-player') {
-            <ui-video-player />
+            <ui-video-player label="Big Buck Bunny trailer" class="max-w-2xl">
+              <ui-video-player-video
+                src="https://upload.wikimedia.org/wikipedia/commons/transcoded/1/18/Big_Buck_Bunny_Trailer_1080p.ogv/Big_Buck_Bunny_Trailer_1080p.ogv.720p.vp9.webm"
+                poster="https://media.w3.org/2010/05/bunny/poster.png"
+              />
+              <ui-video-player-default-overlays />
+              <ui-video-player-controls>
+                <ui-video-player-seek />
+                <ui-video-player-control-bar>
+                  <ui-video-player-play-button />
+                  <ui-video-player-volume />
+                  <ui-video-player-time-display />
+                  <ui-video-player-spacer />
+                  <ui-video-player-settings />
+                  <ui-video-player-pip-button />
+                  <ui-video-player-fullscreen-button />
+                </ui-video-player-control-bar>
+              </ui-video-player-controls>
+            </ui-video-player>
           }
         }
       </ui-card-content>
@@ -1350,16 +1628,31 @@ export class ComponentPreviewComponent {
   readonly autoVal = signal('');
   readonly maskedPhone = signal('');
   readonly mentionVal = signal('');
-  readonly richTextVal = signal('Select text and use toolbar formatting.');
+  readonly richTextVal = signal(
+    '<h2>Spring launch checklist</h2><p>Everything the team needs before the <strong>April 14</strong> release. Use the toolbar to <em>restyle</em>, <u>underline</u>, or <mark>highlight</mark> any part of this note.</p><ul><li>Freeze the pricing page copy</li><li>Record the walkthrough video</li></ul><blockquote><p>Ship small, ship often, and write down what changed.</p></blockquote>'
+  );
   readonly repeaterItems = signal(['Angular', 'Signals']);
-  readonly sortableItems = signal(['First priority', 'Second priority', 'Third priority']);
+  readonly sortableItems = signal([
+    { id: 'dark-mode', title: 'Dark mode', badge: '412 votes' },
+    { id: 'sso', title: 'Single sign-on', badge: '386 votes' },
+    { id: 'mobile', title: 'Mobile app', badge: '301 votes' },
+    { id: 'analytics', title: 'Usage analytics', badge: '254 votes' },
+    { id: 'i18n', title: 'Localization', badge: '198 votes' },
+  ]);
 
   readonly chartData = [
-    { label: 'Mon', value: 42 },
-    { label: 'Tue', value: 68 },
-    { label: 'Wed', value: 54 },
-    { label: 'Thu', value: 89 },
-    { label: 'Fri', value: 73 },
+    { label: 'Jan', value: 186 },
+    { label: 'Feb', value: 305 },
+    { label: 'Mar', value: 237 },
+    { label: 'Apr', value: 412 },
+  ];
+
+  readonly marqueeFeatures = [
+    { title: 'Keyboard first', description: 'Focus the strip and press Space to pause or resume the scrolling content.' },
+    { title: 'Pause on hover', description: 'Motion stops while the pointer rests on the strip so every card stays readable.' },
+    { title: 'Seamless loop', description: 'A hidden clone follows the content, so the loop never shows an empty gap.' },
+    { title: 'Reduced motion', description: 'People who prefer less motion get a static list they can scroll by hand.' },
+    { title: 'Theme tokens', description: 'Cards, edges and focus rings use the colors defined in your global theme.' },
   ];
 
   readonly kanbanCols = [
@@ -1417,6 +1710,40 @@ export class ComponentPreviewComponent {
     to: new Date(Date.now() + 5 * 24 * 60 * 60 * 1000),
   });
   readonly selectedFramework = signal<string | null>('angular');
+  readonly crop = signal<ImageCrop | null>(null);
+  protected readonly Math = Math;
+  readonly popupImages = [
+    {
+      src: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&h=1067&fit=crop&q=80',
+      alt: 'Mountain ridge above a sea of clouds',
+      width: 1600,
+      height: 1067,
+    },
+  ];
+  readonly masonryColumns = { 0: 2, 380: 3 };
+  readonly masonryPhotos = [
+    { id: '1506905925346-21bda4d32df4', alt: 'Mountain ridge above a sea of clouds', width: 600, height: 750 },
+    { id: '1470071459604-3b5ec3a7fe05', alt: 'Misty hills at sunrise', width: 600, height: 450 },
+    { id: '1441974231531-c6227db76b6e', alt: 'Path through a tall forest', width: 600, height: 900 },
+    { id: '1501785888041-af3ef285b470', alt: 'Turquoise lake between cliffs', width: 600, height: 400 },
+    { id: '1433086966358-54859d0ed716', alt: 'Waterfall under a stone bridge', width: 600, height: 825 },
+    { id: '1475924156734-496f6cac6ec1', alt: 'Coastline at dusk', width: 600, height: 600 },
+    { id: '1464822759023-fed622ff2c3b', alt: 'Snowy peaks above a valley', width: 600, height: 750 },
+    { id: '1472214103451-9374bd1c798e', alt: 'Green hills at sunset', width: 600, height: 400 },
+    { id: '1519681393784-d120267933ba', alt: 'Milky Way over the mountains', width: 600, height: 900 },
+  ];
+  readonly scrollShadowReleases = [
+    { version: 'v2.8.0', date: 'Nov 18', note: 'Workspaces can now share saved filters across teams.' },
+    { version: 'v2.7.3', date: 'Nov 4', note: 'Exports keep column order when a view is duplicated.' },
+    { version: 'v2.7.2', date: 'Oct 27', note: 'Faster search results on projects with many files.' },
+    { version: 'v2.7.1', date: 'Oct 15', note: 'Fixed a timezone offset in scheduled reports.' },
+    { version: 'v2.7.0', date: 'Oct 2', note: 'New activity feed with grouped notifications.' },
+    { version: 'v2.6.4', date: 'Sep 21', note: 'Drag and drop now works on touch screens.' },
+    { version: 'v2.6.3', date: 'Sep 9', note: 'Invoices show the billing address on every page.' },
+    { version: 'v2.6.2', date: 'Aug 30', note: 'Keyboard shortcuts for switching between boards.' },
+    { version: 'v2.6.1', date: 'Aug 18', note: 'Improved contrast for status badges in dark mode.' },
+    { version: 'v2.6.0', date: 'Aug 6', note: 'Introduced custom fields for tasks and contacts.' },
+  ];
 
   readonly sampleCode = "import { ButtonDirective } from '@/components/ui';";
   readonly streamingCodeSample = [

@@ -21,11 +21,11 @@ import { cn } from '@/lib/utils';
       </div>
       <div
         aria-hidden="true"
-        class="pointer-events-none absolute inset-y-0 w-0.5 bg-background shadow-sm"
+        class="pointer-events-none absolute inset-y-0 w-0.5 bg-background shadow-[0_0_0_1px_var(--border)]"
         [style.left.%]="position()"
       >
-        <div class="absolute top-1/2 left-1/2 flex size-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border bg-background text-foreground shadow-md">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="size-3.5"><path d="m9 18-6-6 6-6"/><path d="m15 6 6 6-6 6"/></svg>
+        <div class="absolute top-1/2 left-1/2 flex size-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-background text-foreground shadow-md ring-1 ring-border">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="size-4"><path d="m9 18-6-6 6-6"/><path d="m15 6 6 6-6 6"/></svg>
         </div>
       </div>
     </div>
@@ -40,7 +40,7 @@ export class ComparisonComponent {
 
   protected readonly computedClass = computed(() =>
     cn(
-      'relative h-44 w-full cursor-ew-resize overflow-hidden rounded-xl border select-none touch-none',
+      'relative isolate aspect-video w-full cursor-ew-resize overflow-hidden rounded-xl border bg-muted select-none touch-none',
       this.class()
     )
   );

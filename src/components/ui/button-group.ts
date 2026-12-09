@@ -65,6 +65,7 @@ export class ButtonGroupTextDirective {
   host: {
     'data-slot': 'button-group-separator',
     role: 'separator',
+    '[attr.aria-orientation]': 'orientation()',
     '[attr.data-orientation]': 'orientation()',
     '[class]': 'computedClass()',
   },
@@ -75,7 +76,7 @@ export class ButtonGroupSeparatorDirective {
 
   protected readonly computedClass = computed(() =>
     cn(
-      'relative self-stretch bg-input data-[orientation=horizontal]:mx-px data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-auto data-[orientation=vertical]:my-px data-[orientation=vertical]:w-px data-[orientation=vertical]:h-auto',
+      'relative shrink-0 self-stretch bg-input data-[orientation=horizontal]:mx-px data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-auto data-[orientation=vertical]:my-px data-[orientation=vertical]:w-px data-[orientation=vertical]:h-auto',
       this.class()
     )
   );

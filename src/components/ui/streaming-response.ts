@@ -31,7 +31,7 @@ export interface StreamingResponseSource {
       <div
         data-slot="streaming-response-content"
         aria-live="polite"
-        class="text-foreground min-w-0 text-sm leading-6 wrap-break-word [&>*+*]:mt-3"
+        class="text-foreground min-w-0 text-sm leading-6 wrap-break-word [&>*+*]:mt-3 [&_a]:underline [&_a]:underline-offset-4 [&_a:hover]:text-primary [&_:is(p,li)>code]:rounded [&_:is(p,li)>code]:bg-muted [&_:is(p,li)>code]:px-1.5 [&_:is(p,li)>code]:py-0.5 [&_:is(p,li)>code]:font-mono [&_:is(p,li)>code]:text-xs [&>ol]:list-decimal [&>ol]:pl-5 [&>ul]:list-disc [&>ul]:pl-5 [&_li]:my-1 [&>pre]:overflow-x-auto [&>pre]:rounded-lg [&>pre]:bg-muted [&>pre]:p-3 [&>pre]:font-mono [&>pre]:text-xs"
       >
         @if (text()) {
           @for (para of paragraphs(); track $index) {
@@ -60,7 +60,7 @@ export interface StreamingResponseSource {
               data-slot="streaming-response-copy"
               (click)="copy()"
               [attr.aria-label]="copied() ? 'Copied' : 'Copy'"
-              class="inline-flex size-7 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground cursor-pointer"
+              class="inline-flex size-7 items-center justify-center rounded-lg text-muted-foreground transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 cursor-pointer"
             >
               @if (copied()) {
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="size-4 text-success" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
@@ -74,7 +74,7 @@ export interface StreamingResponseSource {
               data-slot="streaming-response-retry"
               (click)="onRetry()"
               aria-label="Retry"
-              class="inline-flex size-7 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground cursor-pointer"
+              class="inline-flex size-7 items-center justify-center rounded-lg text-muted-foreground transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 cursor-pointer"
             >
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="size-4" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
             </button>

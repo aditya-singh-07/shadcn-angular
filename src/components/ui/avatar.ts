@@ -44,7 +44,7 @@ export class AvatarImageDirective {
   protected readonly hasError = signal(false);
 
   protected readonly computedClass = computed(() =>
-    cn('relative z-10 aspect-square size-full rounded-full object-cover', this.class())
+    cn('aspect-square size-full rounded-full object-cover', this.class())
   );
 }
 

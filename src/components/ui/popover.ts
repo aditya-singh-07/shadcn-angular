@@ -45,6 +45,9 @@ export class PopoverComponent implements OnDestroy {
   private overlayRef: OverlayRef | null = null;
 
   readonly open = model<boolean>(false);
+  readonly side = input<'top' | 'bottom' | 'left' | 'right'>('bottom');
+  readonly align = input<'start' | 'center' | 'end'>('center');
+  readonly sideOffset = input<number>(4);
   readonly class = input<string>('');
   readonly contentClass = input<string>('');
   readonly triggerClass = input<string>('');
@@ -77,16 +80,36 @@ export class PopoverComponent implements OnDestroy {
 
   private attachOverlay(): void {
     if (this.overlayRef) return;
+    const offset = this.sideOffset();
+    const alignPos = this.align();
+    const s = this.side();
+    const positions =
+      s === 'top'
+        ? [
+            { originX: alignPos, originY: 'top' as const, overlayX: alignPos, overlayY: 'bottom' as const, offsetY: -offset },
+            { originX: alignPos, originY: 'bottom' as const, overlayX: alignPos, overlayY: 'top' as const, offsetY: offset },
+          ]
+        : s === 'left'
+          ? [
+              { originX: 'start' as const, originY: 'center' as const, overlayX: 'end' as const, overlayY: 'center' as const, offsetX: -offset },
+              { originX: 'end' as const, originY: 'center' as const, overlayX: 'start' as const, overlayY: 'center' as const, offsetX: offset },
+            ]
+          : s === 'right'
+            ? [
+                { originX: 'end' as const, originY: 'center' as const, overlayX: 'start' as const, overlayY: 'center' as const, offsetX: offset },
+                { originX: 'start' as const, originY: 'center' as const, overlayX: 'end' as const, overlayY: 'center' as const, offsetX: -offset },
+              ]
+            : [
+                { originX: alignPos, originY: 'bottom' as const, overlayX: alignPos, overlayY: 'top' as const, offsetY: offset },
+                { originX: alignPos, originY: 'top' as const, overlayX: alignPos, overlayY: 'bottom' as const, offsetY: -offset },
+              ];
     this.overlayRef = this.overlay.create({
       hasBackdrop: true,
       backdropClass: 'cdk-overlay-transparent-backdrop',
       positionStrategy: this.overlay
         .position()
         .flexibleConnectedTo(this.triggerWrapper)
-        .withPositions([
-          { originX: 'start', originY: 'bottom', overlayX: 'start', overlayY: 'top', offsetY: 6 },
-          { originX: 'start', originY: 'top', overlayX: 'start', overlayY: 'bottom', offsetY: -6 },
-        ]),
+        .withPositions(positions),
       scrollStrategy: this.overlay.scrollStrategies.reposition(),
     });
 

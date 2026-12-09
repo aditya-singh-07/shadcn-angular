@@ -51,10 +51,7 @@ export class CounterComponent implements OnDestroy {
   );
 
   protected readonly computedClass = computed(() =>
-    cn(
-      'font-heading inline-flex items-baseline font-semibold tracking-tight tabular-nums',
-      this.class()
-    )
+    cn('inline-flex items-baseline tabular-nums', this.class())
   );
 
   constructor() {

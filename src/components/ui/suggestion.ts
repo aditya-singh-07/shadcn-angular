@@ -13,7 +13,7 @@ import { buttonVariants, type ButtonVariants } from './button';
 export class SuggestionsDirective {
   readonly class = input<string>('');
   protected readonly computedClass = computed(() =>
-    cn('flex w-full flex-wrap items-center gap-2 overflow-x-auto', this.class())
+    cn('flex w-full flex-nowrap items-center gap-2 overflow-x-auto [scrollbar-width:none]', this.class())
   );
 }
 

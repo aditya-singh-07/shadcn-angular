@@ -22,11 +22,13 @@ import { cn } from '@/lib/utils';
         tabindex="0"
         data-slot="resizable-handle"
         (pointerdown)="startDrag($event)"
-        class="relative flex w-px shrink-0 cursor-col-resize items-center justify-center bg-border select-none after:absolute after:inset-y-0 after:left-1/2 after:w-2 after:-translate-x-1/2 hover:bg-primary/60"
+        class="relative flex w-px shrink-0 cursor-col-resize items-center justify-center bg-border select-none after:absolute after:inset-y-0 after:left-1/2 after:w-2 after:-translate-x-1/2 focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-hidden hover:bg-primary/60"
       >
-        <div class="z-10 flex h-4 w-3 items-center justify-center rounded-xs border bg-border">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="size-2.5"><circle cx="9" cy="12" r="1"/><circle cx="9" cy="5" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="19" r="1"/></svg>
-        </div>
+        @if (withHandle()) {
+          <div class="z-10 flex h-4 w-3 items-center justify-center rounded-xs border bg-border">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="size-2.5"><circle cx="9" cy="12" r="1"/><circle cx="9" cy="5" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="19" r="1"/></svg>
+          </div>
+        }
       </div>
       <div
         data-slot="resizable-panel"
@@ -44,6 +46,7 @@ export class ResizableComponent {
   readonly ratio = model<number>(50);
   readonly minRatio = input<number>(20);
   readonly maxRatio = input<number>(80);
+  readonly withHandle = input<boolean>(false);
   readonly class = input<string>('');
 
   protected readonly computedClass = computed(() =>

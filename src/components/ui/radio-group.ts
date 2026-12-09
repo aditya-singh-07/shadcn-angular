@@ -84,9 +84,9 @@ export class RadioGroupDirective implements ControlValueAccessor {
       @if (isChecked()) {
         <span
           data-slot="radio-group-indicator"
-          class="flex size-4 items-center justify-center"
+          class="flex size-4 items-center justify-center text-primary-foreground"
         >
-          <span class="size-2 rounded-full bg-primary-foreground animate-in zoom-in-75 fade-in-0 duration-100"></span>
+          <span class="absolute top-1/2 left-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary-foreground animate-in zoom-in-75 fade-in-0 duration-100"></span>
         </span>
       }
     </button>
@@ -108,7 +108,7 @@ export class RadioGroupItemComponent {
 
   protected readonly computedClass = computed(() =>
     cn(
-      'group/radio-group-item relative flex aspect-square size-4 shrink-0 rounded-full border border-input text-primary outline-none after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-input/30 data-[checked]:border-primary data-[checked]:bg-primary data-[checked]:text-primary-foreground dark:data-[checked]:bg-primary cursor-pointer',
+      'group/radio-group-item relative flex aspect-square size-4 shrink-0 rounded-full border border-input text-primary outline-none after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 aria-invalid:aria-checked:border-primary dark:bg-input/30 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 data-[checked]:border-primary data-[checked]:bg-primary data-[checked]:text-primary-foreground dark:data-[checked]:bg-primary cursor-pointer',
       this.class()
     )
   );

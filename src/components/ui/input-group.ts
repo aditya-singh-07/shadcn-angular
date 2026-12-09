@@ -16,7 +16,7 @@ export class InputGroupDirective {
   readonly class = input<string>('');
   protected readonly computedClass = computed(() =>
     cn(
-      'group/input-group relative flex h-8 w-full min-w-0 items-center rounded-lg border border-input transition-colors outline-none focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 has-[textarea]:h-auto dark:bg-input/30',
+      'group/input-group relative flex h-8 w-full min-w-0 items-center rounded-lg border border-input transition-colors outline-none has-[input:disabled,textarea:disabled]:bg-input/50 has-[input:disabled,textarea:disabled]:opacity-50 has-[[data-slot][aria-invalid=true]]:border-destructive has-[[data-slot][aria-invalid=true]]:ring-3 has-[[data-slot][aria-invalid=true]]:ring-destructive/20 has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[textarea]:h-auto focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 dark:bg-input/30 dark:has-[input:disabled,textarea:disabled]:bg-input/80 dark:has-[[data-slot][aria-invalid=true]]:ring-destructive/40',
       this.class()
     )
   );
@@ -32,15 +32,21 @@ export class InputGroupDirective {
   },
 })
 export class InputGroupAddonDirective {
-  readonly align = input<'inline-start' | 'inline-end'>('inline-start');
+  readonly align = input<'inline-start' | 'inline-end' | 'block-start' | 'block-end'>('inline-start');
   readonly class = input<string>('');
-  protected readonly computedClass = computed(() =>
-    cn(
-      "flex h-auto items-center justify-center gap-2 py-1.5 text-sm font-medium text-muted-foreground select-none [&>svg:not([class*='size-'])]:size-4",
-      this.align() === 'inline-start' ? 'order-first pl-2.5' : 'order-last pr-2.5',
+  protected readonly computedClass = computed(() => {
+    const alignClasses: Record<'inline-start' | 'inline-end' | 'block-start' | 'block-end', string> = {
+      'inline-start': 'order-first pl-2 has-[>button]:ml-[-0.3rem] has-[>kbd]:ml-[-0.15rem]',
+      'inline-end': 'order-last pr-2 has-[>button]:mr-[-0.3rem] has-[>kbd]:mr-[-0.15rem]',
+      'block-start': 'order-first w-full justify-start px-2.5 pt-2 group-has-[>input]/input-group:pt-2 [.border-b]:pb-2',
+      'block-end': 'order-last w-full justify-start px-2.5 pb-2 group-has-[>input]/input-group:pb-2 [.border-t]:pt-2',
+    };
+    return cn(
+      "flex h-auto cursor-text items-center justify-center gap-2 py-1.5 text-sm font-medium text-muted-foreground select-none group-data-[disabled=true]/input-group:opacity-50 [&>kbd]:rounded-[calc(var(--radius)-5px)] [&>svg:not([class*='size-'])]:size-4",
+      alignClasses[this.align()],
       this.class()
-    )
-  );
+    );
+  });
 }
 
 @Directive({
@@ -55,7 +61,7 @@ export class InputGroupInputDirective {
   readonly class = input<string>('');
   protected readonly computedClass = computed(() =>
     cn(
-      'h-full w-full flex-1 rounded-none border-0 bg-transparent px-2.5 py-1 text-sm shadow-none ring-0 outline-none placeholder:text-muted-foreground focus-visible:ring-0 disabled:cursor-not-allowed disabled:opacity-50',
+      'h-full w-full min-w-0 flex-1 rounded-none border-0 bg-transparent px-2.5 py-1 text-base md:text-sm shadow-none ring-0 outline-none placeholder:text-muted-foreground focus-visible:ring-0 disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-transparent disabled:opacity-50 aria-invalid:ring-0 dark:bg-transparent dark:disabled:bg-transparent',
       this.class()
     )
   );
@@ -124,7 +130,7 @@ export class InputGroupTextareaDirective {
   readonly class = input<string>('');
   protected readonly computedClass = computed(() =>
     cn(
-      'flex-1 resize-none rounded-none border-0 bg-transparent py-2 shadow-none ring-0 focus-visible:ring-0 disabled:bg-transparent dark:bg-transparent dark:disabled:bg-transparent',
+      'flex field-sizing-content min-h-16 w-full flex-1 resize-none rounded-none border-0 bg-transparent px-2.5 py-2 text-base md:text-sm placeholder:text-muted-foreground shadow-none ring-0 outline-none focus-visible:ring-0 aria-invalid:ring-0 disabled:bg-transparent dark:bg-transparent dark:disabled:bg-transparent',
       this.class(),
     ),
   );
